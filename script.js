@@ -1,6 +1,6 @@
-document.getElementById('formPerbaikan').addEventListener('submit', function(e) {
-    e.preventDefault();
-// --- FITUR LACAK LOKASI OTOMATIS ---
+// ==========================================
+// 1. FITUR LACAK LOKASI OTOMATIS (GPS)
+// ==========================================
 const btnLokasi = document.getElementById('btnLokasi');
 const inputLokasi = document.getElementById('lokasi');
 
@@ -38,7 +38,13 @@ btnLokasi.addEventListener('click', function() {
         alert('Maaf, browser atau HP Anda tidak mendukung pelacakan lokasi.');
     }
 });
-// ------------------------------------
+
+// ==========================================
+// 2. FITUR KIRIM LAPORAN KE TELEGRAM
+// ==========================================
+document.getElementById('formPerbaikan').addEventListener('submit', function(e) {
+    e.preventDefault();
+
     const btn = document.getElementById('btnKirim');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim...';
@@ -71,6 +77,10 @@ btnLokasi.addEventListener('click', function() {
         .then(() => {
             alert('Laporan berhasil dikirim dengan AMAN ke Telegram!');
             document.getElementById('formPerbaikan').reset();
+            
+            // Kembalikan tombol lokasi ke semula setelah laporan berhasil dikirim
+            btnLokasi.innerHTML = '<i class="fa-solid fa-location-crosshairs text-lg"></i>';
+            btnLokasi.className = 'bg-blue-100 text-blue-700 px-4 py-3 rounded-xl hover:bg-blue-200 transition duration-300 flex-shrink-0 border border-blue-200';
         })
         .catch(error => {
             console.error('Error:', error);
