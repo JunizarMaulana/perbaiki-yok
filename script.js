@@ -24,18 +24,19 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
     function kirimKeGoogle(data) {
         fetch(urlGoogleScript, {
             method: 'POST',
+            mode: 'no-cors', // <--- INI KODE PENYELAMATNYA (Mencegah blokir browser)
             headers: {
                 'Content-Type': 'text/plain;charset=utf-8',
             },
             body: JSON.stringify(data)
         })
-        .then(response => {
-            alert('Laporan berhasil dikirim dengan AMAN!');
+        .then(() => {
+            alert('Laporan berhasil dikirim dengan AMAN ke Telegram!');
             document.getElementById('formPerbaikan').reset();
         })
         .catch(error => {
             console.error('Error:', error);
-            alert('Terjadi kesalahan koneksi.');
+            alert('Gagal mengirim. Pastikan internet Anda lancar.');
         })
         .finally(() => {
             btn.disabled = false;
@@ -48,7 +49,7 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
         const file = fotoInput.files[0];
         const reader = new FileReader();
         
-        // Ubah file foto menjadi format Base64 agar aman dikirim ke Google
+        // Ubah file foto menjadi format teks panjang (Base64)
         reader.onload = function(event) {
             const base64Full = event.target.result;
             dataLaporan.fotoBase64 = base64Full.split(',')[1];
