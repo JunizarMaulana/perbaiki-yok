@@ -9,11 +9,11 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
     const kategori = document.getElementById('kategori').value;
     const lokasi = document.getElementById('lokasi').value;
     const deskripsi = document.getElementById('deskripsi').value;
+    const fotoInput = document.getElementById('foto');
 
-    // --- MASUKKAN TOKEN & CHAT ID TELEGRAM ANDA DI SINI ---
+    // Token & Chat ID Anda
     const tokenBot = '8656124135:AAEryOkbN_GQBmFMPlwOW4RnAmeFZKlDqJc'; 
     const chatId = '7575670535';
-    // ----------------------------------------------------
 
     const pesan = `🚨 *LAPORAN PERBAIKAN BARU* 🚨\n\n` +
                   `👤 *Nama:* ${nama}\n` +
@@ -21,31 +21,45 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
                   `📍 *Lokasi:* ${lokasi}\n` +
                   `📝 *Keterangan:* ${deskripsi}`;
 
-    fetch(`https://api.telegram.org/bot${tokenBot}/sendMessage`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            chat_id: chatId,
-            text: pesan,
-            parse_mode: 'Markdown'
-        })
-    })
-    .then(response => {
-        if (response.ok) {
-            alert('Laporan berhasil dikirim ke Telegram!');
+    // Fungsi untuk menangani hasil setelah dikirim
+    function selesaikanKirim(berhasil) {
+        if (berhasil) {
+            alert('Laporan & Foto berhasil dikirim ke Telegram!');
             document.getElementById('formPerbaikan').reset();
         } else {
-            alert('Gagal mengirim laporan. Periksa kembali Token dan Chat ID bot Anda.');
+            alert('Gagal mengirim laporan. Periksa koneksi Anda.');
         }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert(`Terjadi kesalahan koneksi.`);
-    })
-    .finally(() => {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan ke Telegram';
-    });
+    }
+
+    // Jika pengguna melampirkan foto
+    if (fotoInput.files.length > 0) {
+        const formData = new FormData();
+        formData.append('chat_id', chatId);
+        formData.append('caption', pesan); // Teks laporan jadi caption foto
+        formData.append('parse_mode', 'Markdown');
+        formData.append('photo', fotoInput.files[0]); // File fotonya
+
+        fetch(`https://api.telegram.org/bot${tokenBot}/sendPhoto`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => selesaikanKirim(response.ok))
+        .catch(error => selesaikanKirim(false));
+    } 
+    // Jika TIDAK ADA foto yang dilampirkan (hanya teks)
+    else {
+        fetch(`https://api.telegram.org/bot${tokenBot}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: pesan,
+                parse_mode: 'Markdown'
+            })
+        })
+        .then(response => selesaikanKirim(response.ok))
+        .catch(error => selesaikanKirim(false));
+    }
 });
