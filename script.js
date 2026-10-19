@@ -1,6 +1,44 @@
 document.getElementById('formPerbaikan').addEventListener('submit', function(e) {
     e.preventDefault();
+// --- FITUR LACAK LOKASI OTOMATIS ---
+const btnLokasi = document.getElementById('btnLokasi');
+const inputLokasi = document.getElementById('lokasi');
 
+btnLokasi.addEventListener('click', function() {
+    // Mengecek apakah browser mendukung fitur GPS
+    if (navigator.geolocation) {
+        // Ubah ikon jadi loading
+        btnLokasi.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-lg"></i>';
+        
+        // Meminta lokasi
+        navigator.geolocation.getCurrentPosition(
+            // Jika berhasil
+            function(position) {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                // Membuat link Google Maps
+                const linkMaps = `https://www.google.com/maps?q=${lat},${lng}`;
+                
+                // Memasukkan link ke dalam kolom lokasi
+                inputLokasi.value = linkMaps;
+                
+                // Ubah ikon tombol jadi sukses (hijau)
+                btnLokasi.innerHTML = '<i class="fa-solid fa-check text-lg"></i>';
+                btnLokasi.classList.replace('bg-blue-100', 'bg-emerald-100');
+                btnLokasi.classList.replace('text-blue-700', 'text-emerald-700');
+                btnLokasi.classList.replace('border-blue-200', 'border-emerald-200');
+            }, 
+            // Jika gagal/ditolak
+            function(error) {
+                alert('Gagal melacak! Pastikan GPS aktif dan Anda mengizinkan akses lokasi pada browser.');
+                btnLokasi.innerHTML = '<i class="fa-solid fa-location-crosshairs text-lg"></i>';
+            }
+        );
+    } else {
+        alert('Maaf, browser atau HP Anda tidak mendukung pelacakan lokasi.');
+    }
+});
+// ------------------------------------
     const btn = document.getElementById('btnKirim');
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim...';
