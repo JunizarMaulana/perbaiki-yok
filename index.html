@@ -101,7 +101,32 @@
         <p>&copy; 2026 PERBAIKI YOK. All rights reserved.</p>
         <p class="mt-1">&copy; Hak Cipta. Junizar Maulana.</p>
     </footer>
+<!-- Maskot Melayang Kiri (Ilustrasi Junizar) -->
+    <div class="mascot-container fixed left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-40 animate-float cursor-pointer">
+        <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition duration-300 border-4 border-indigo-500 overflow-hidden">
+            <!-- Gambar memanggil file maskot.png, object-top memastikan wajah/kepala tidak terpotong -->
+            <img src="maskot.png" alt="Maskot Junizar" class="w-full h-full object-cover object-top">
+        </div>
+        <!-- Gelembung Teks Kiri -->
+        <div class="mascot-tooltip absolute left-20 top-1/2 transform -translate-y-1/2 bg-white text-indigo-700 text-sm font-bold py-2 px-4 rounded-xl shadow-xl border border-indigo-200 whitespace-nowrap">
+            "Hai, Junizar siap memperbaiki!"
+            <!-- Panah Gelembung -->
+            <div class="absolute w-3 h-3 bg-white transform rotate-45 -left-1.5 top-1/2 -translate-y-1/2 border-l border-b border-indigo-200"></div>
+        </div>
+    </div>
 
+    <!-- Maskot Melayang Kanan (Ilustrasi Junizar) -->
+    <div class="mascot-container fixed right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-40 animate-float cursor-pointer" style="animation-delay: 1.5s;">
+        <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition duration-300 border-4 border-indigo-500 overflow-hidden">
+            <img src="maskot.png" alt="Maskot Junizar" class="w-full h-full object-cover object-top">
+        </div>
+        <!-- Gelembung Teks Kanan -->
+        <div class="mascot-tooltip-right absolute right-20 top-1/2 transform -translate-y-1/2 bg-white text-indigo-700 text-sm font-bold py-2 px-4 rounded-xl shadow-xl border border-indigo-200 whitespace-nowrap">
+            "Ada fasilitas rusak? Lapor di sini!"
+            <!-- Panah Gelembung -->
+            <div class="absolute w-3 h-3 bg-white transform rotate-45 -right-1.5 top-1/2 -translate-y-1/2 border-r border-t border-indigo-200"></div>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
