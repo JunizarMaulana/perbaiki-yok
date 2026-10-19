@@ -55,3 +55,16 @@
 ::-webkit-scrollbar-thumb:hover {
     background: #3b82f6; 
 }
+/* --- Efek Gelembung Teks Maskot Kanan Bawah --- */
+.mascot-tooltip-right {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.mascot-container:hover .mascot-tooltip-right {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0); 
+}
