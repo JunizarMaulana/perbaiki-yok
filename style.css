@@ -66,5 +66,5 @@
 .mascot-container:hover .mascot-tooltip-right {
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
+    transform: translateX(0); 
 }
