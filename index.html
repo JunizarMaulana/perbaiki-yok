@@ -9,7 +9,7 @@
     <!-- Memanggil file CSS estetik -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col cursor-none">
+<body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col">
     
     <!-- Canvas untuk Efek Kursor Cahaya -->
     <canvas id="cursorCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -86,6 +86,17 @@
                     </select>
                 </div>
 
+                <!-- 02B. Prioritas -->
+                <div class="group">
+                    <label class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">02B // Tingkat Prioritas</label>
+                    <select id="prioritas" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
+                        <option value="Normal" class="bg-slate-900">🟢 Normal — tidak membahayakan</option>
+                        <option value="Penting" class="bg-slate-900">🟠 Penting — mengganggu aktivitas</option>
+                        <option value="Darurat" class="bg-slate-900">🔴 Darurat — berpotensi membahayakan</option>
+                    </select>
+                    <p class="text-[10px] text-slate-500 mt-2">Gunakan Darurat hanya untuk kondisi yang berisiko terhadap keselamatan.</p>
+                </div>
+
                 <!-- 03. Lokasi -->
                 <div class="group">
                     <label class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Kordinat Lokasi</label>
@@ -94,6 +105,9 @@
                         <button type="button" id="btnLokasi" class="bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)] hover:shadow-[0_0_15px_rgba(255,115,0,0.4)]" title="Dapatkan Titik Maps Saat Ini">
                             <i class="fa-solid fa-location-crosshairs text-xl"></i>
                         </button>
+                    </div>
+                    <div id="mapPreview" class="hidden mt-3 overflow-hidden rounded-xl border border-orange-500/30 bg-black/30">
+                        <iframe id="mapFrame" title="Pratinjau lokasi laporan" class="w-full h-44 border-0" loading="lazy"></iframe>
                     </div>
                 </div>
 
@@ -107,13 +121,37 @@
                 <div class="group">
                     <label class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Lampiran Visual (Opsional)</label>
                     <input type="file" id="foto" accept="image/*" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/40 text-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-500/20 file:text-orange-400 hover:file:bg-orange-500 hover:file:text-white cursor-pointer">
+                    <div id="photoPreview" class="hidden mt-3 p-3 rounded-xl border border-orange-500/30 bg-black/30">
+                        <img id="photoPreviewImage" alt="Pratinjau foto kerusakan" class="w-full max-h-56 object-contain rounded-lg">
+                        <div class="flex items-center justify-between gap-3 mt-2 text-[10px] font-mono">
+                            <span id="photoInfo" class="text-slate-400"></span>
+                            <button type="button" id="removePhoto" class="text-red-400 hover:text-red-300">HAPUS_FOTO</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Tombol Submit (Neon Glow) -->
                 <button type="submit" id="btnKirim" class="w-full bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-500 hover:to-orange-300 text-white font-extrabold py-4 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.7)] transform hover:-translate-y-1 mt-6 uppercase tracking-widest border border-orange-400/50">
                     <i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Transmisikan Laporan
                 </button>
+                <p class="text-[10px] text-slate-500 text-center leading-relaxed">
+                    Dengan mengirim laporan, Anda menyetujui penggunaan nama, lokasi, deskripsi, dan foto hanya untuk penanganan kerusakan.
+                </p>
             </form>
+        </div>
+    </section>
+
+    <!-- Alur Layanan & Kepercayaan -->
+    <section class="max-w-5xl mx-auto px-4 pb-16 w-full animate-fade-in" style="animation-delay: 0.3s; opacity: 0;">
+        <div class="text-center mb-7">
+            <p class="text-orange-400 font-mono text-xs tracking-[0.25em] mb-2">PROTOKOL_PENANGANAN</p>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white">Dari laporan hingga eksekusi</h2>
+        </div>
+        <div class="grid md:grid-cols-4 gap-4">
+            <article class="service-step"><span>01</span><i class="fa-solid fa-file-circle-plus"></i><h3>Lapor</h3><p>Isi detail, lokasi, prioritas, dan foto kerusakan.</p></article>
+            <article class="service-step"><span>02</span><i class="fa-solid fa-shield-halved"></i><h3>Verifikasi</h3><p>Data diteruskan untuk diperiksa oleh tim.</p></article>
+            <article class="service-step"><span>03</span><i class="fa-solid fa-screwdriver-wrench"></i><h3>Eksekusi</h3><p>Teknisi menindaklanjuti sesuai kategori dan kondisi.</p></article>
+            <article class="service-step"><span>04</span><i class="fa-solid fa-circle-check"></i><h3>Selesai</h3><p>Simpan ID laporan sebagai referensi penanganan.</p></article>
         </div>
     </section>
 
@@ -157,6 +195,7 @@
             <div class="space-y-3 font-mono text-sm text-slate-300 border-l border-orange-500/30 pl-3">
                 <p><span class="text-orange-500/70 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-white font-bold uppercase"></span></p>
                 <p><span class="text-orange-500/70 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-white"></span></p>
+                <p><span class="text-orange-500/70 text-xs">PRIORITAS:</span> <br> <span id="strukPrioritas" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-white"></span></p>
                 <div class="mt-4 p-3 bg-orange-950/40 border border-orange-500/40 rounded">
                     <p class="text-orange-500/70 text-[10px] mb-1"><i class="fa-solid fa-stopwatch mr-1"></i> ESTIMASI EKSEKUSI:</p>

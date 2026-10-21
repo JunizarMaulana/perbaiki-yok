@@ -130,6 +130,8 @@ updateClock();
 // ==========================================
 const btnLokasi = document.getElementById('btnLokasi');
 const inputLokasi = document.getElementById('lokasi');
+const mapPreview = document.getElementById('mapPreview');
+const mapFrame = document.getElementById('mapFrame');
 
 if (btnLokasi && inputLokasi) {
     btnLokasi.addEventListener('click', function() {
@@ -141,6 +143,8 @@ if (btnLokasi && inputLokasi) {
                     const lng = position.coords.longitude;
                     const linkMaps = `https://www.google.com/maps?q=${lat},${lng}`;
                     inputLokasi.value = linkMaps;
+                    mapFrame.src = `https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+                    mapPreview.classList.remove('hidden');
                     btnLokasi.innerHTML = '<i class="fa-solid fa-check text-xl"></i>';
                     btnLokasi.className = 'bg-emerald-600/20 text-emerald-500 px-4 py-3.5 rounded-xl border border-emerald-500/30 flex-shrink-0';
                 }, 
@@ -158,7 +162,7 @@ if (btnLokasi && inputLokasi) {
 // ==========================================
 // 4. FUNGSI STRUK DIGITAL (MODAL)
 // ==========================================
-function tampilkanStruk(nama, kategori) {
+function tampilkanStruk(nama, kategori, prioritas, reportId) {
     const modal = document.getElementById('modalStruk');
     const now = new Date();
     
@@ -168,9 +172,10 @@ function tampilkanStruk(nama, kategori) {
 
     document.getElementById('strukNama').innerText = nama;
     document.getElementById('strukKategori').innerText = kategori;
+    document.getElementById('strukPrioritas').innerText = prioritas;
     document.getElementById('strukJamKirim').innerText = jamKirim + ' WITA';
     document.getElementById('strukJamEksekusi').innerText = jamEksekusi + ' WITA';
-    document.getElementById('strukID').innerText = 'TRX-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('strukID').innerText = reportId;
 
     modal.classList.remove('hidden');
     setTimeout(() => modal.classList.remove('opacity-0'), 10);
@@ -186,6 +191,56 @@ window.tutupStruk = function() {
 // 5. FITUR KIRIM LAPORAN KE TELEGRAM (GOOGLE APPS SCRIPT)
 // ==========================================
 const formPerbaikan = document.getElementById('formPerbaikan');
+const fotoInput = document.getElementById('foto');
+const photoPreview = document.getElementById('photoPreview');
+const photoPreviewImage = document.getElementById('photoPreviewImage');
+const photoInfo = document.getElementById('photoInfo');
+const removePhoto = document.getElementById('removePhoto');
+
+if (fotoInput) {
+    fotoInput.addEventListener('change', function() {
+        const file = fotoInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024) {
+            alert('Gunakan file gambar dengan ukuran maksimal 8 MB.');
+            fotoInput.value = '';
+            photoPreview.classList.add('hidden');
+            return;
+        }
+        photoPreviewImage.src = URL.createObjectURL(file);
+        photoInfo.textContent = `${file.name} • ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+        photoPreview.classList.remove('hidden');
+    });
+    removePhoto.addEventListener('click', function() {
+        fotoInput.value = '';
+        photoPreviewImage.removeAttribute('src');
+        photoPreview.classList.add('hidden');
+    });
+}
+
+function compressImage(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = event => {
+            const image = new Image();
+            image.onerror = reject;
+            image.onload = () => {
+                const maxEdge = 1280;
+                const scale = Math.min(1, maxEdge / Math.max(image.width, image.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(image.width * scale);
+                canvas.height = Math.round(image.height * scale);
+                canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                resolve({ base64: dataUrl.split(',')[1], mimeType: 'image/jpeg', fileName: file.name.replace(/\.[^.]+$/, '') + '.jpg' });
+            };
+            image.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
 if (formPerbaikan) {
     formPerbaikan.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -196,17 +251,18 @@ if (formPerbaikan) {
 
         const urlGoogleScript = 'https://script.google.com/macros/s/AKfycbxwd34CnTOo_GP8lXFLaQT19w25wR0xR-UTCUMl6oB8KgnsYP7vAr_KtRV7TB1oVwnZdw/exec';
 
+        const reportId = 'PY-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
         const dataLaporan = {
+            reportId: reportId,
             nama: document.getElementById('nama').value,
             kategori: document.getElementById('kategori').value,
+            prioritas: document.getElementById('prioritas').value,
             lokasi: document.getElementById('lokasi').value,
             deskripsi: document.getElementById('deskripsi').value,
             fotoBase64: null,
             mimeType: null,
             fileName: null
         };
-
-        const fotoInput = document.getElementById('foto');
 
         function kirimKeGoogle(data) {
             fetch(urlGoogleScript, {
@@ -216,8 +272,12 @@ if (formPerbaikan) {
                 body: JSON.stringify(data)
             })
             .then(() => {
-                tampilkanStruk(dataLaporan.nama, dataLaporan.kategori);
+                tampilkanStruk(dataLaporan.nama, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
                 formPerbaikan.reset();
+                photoPreview.classList.add('hidden');
+                photoPreviewImage.removeAttribute('src');
+                mapPreview.classList.add('hidden');
+                mapFrame.removeAttribute('src');
                 if(btnLokasi) {
                     btnLokasi.innerHTML = '<i class="fa-solid fa-location-crosshairs text-xl"></i>';
                     btnLokasi.className = 'bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)]';
@@ -235,15 +295,18 @@ if (formPerbaikan) {
 
         if (fotoInput && fotoInput.files.length > 0) {
             const file = fotoInput.files[0];
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const base64Full = event.target.result;
-                dataLaporan.fotoBase64 = base64Full.split(',')[1];
-                dataLaporan.mimeType = file.type;
-                dataLaporan.fileName = file.name;
-                kirimKeGoogle(dataLaporan);
-            };
-            reader.readAsDataURL(file);
+            compressImage(file)
+                .then(result => {
+                    dataLaporan.fotoBase64 = result.base64;
+                    dataLaporan.mimeType = result.mimeType;
+                    dataLaporan.fileName = result.fileName;
+                    kirimKeGoogle(dataLaporan);
+                })
+                .catch(() => {
+                    alert('Foto gagal diproses. Coba gunakan foto lain.');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Transmisikan Laporan';
+                });
         } else {
             kirimKeGoogle(dataLaporan);
         }
@@ -268,6 +331,8 @@ Cara membuat laporan:
 7. Tekan tombol Transmisikan Laporan.
 
 Kategori yang tersedia: Fasilitas Umum atau Gedung, Kelistrikan atau Lampu, Saluran Air atau Plumbing, IT atau Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.
+
+Prioritas laporan: Normal untuk kondisi yang tidak membahayakan, Penting untuk gangguan aktivitas, dan Darurat untuk kondisi yang berpotensi membahayakan keselamatan.
 
 Setelah pengiriman, sistem menampilkan struk digital berisi ID transaksi, nama pelapor, kategori, jam pengiriman, dan estimasi eksekusi. Estimasi yang ditampilkan oleh website adalah 45 menit setelah laporan dikirim, tetapi waktu nyata dapat bergantung pada kondisi dan ketersediaan teknisi.
 
@@ -332,6 +397,7 @@ function getLocalKnowledgeAnswer(question) {
     if (/kategori|jenis|kerusakan apa/.test(text)) return 'Kategori yang tersedia adalah Fasilitas Umum/Gedung, Kelistrikan/Lampu, Saluran Air/Plumbing, IT/Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.';
     if (/gps|lokasi|maps|koordinat|kordinat/.test(text)) return 'Tekan tombol target GPS di samping kolom lokasi, lalu izinkan akses lokasi pada browser. Sistem akan memasukkan tautan Google Maps secara otomatis. Anda juga dapat mengisi lokasi secara manual.';
     if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Website menampilkan estimasi eksekusi 45 menit setelah laporan dikirim. Waktu nyata dapat berubah sesuai kondisi dan ketersediaan teknisi.';
+    if (/prioritas|darurat|penting|normal/.test(text)) return 'Pilih Normal jika tidak membahayakan, Penting jika mengganggu aktivitas, dan Darurat hanya jika kondisi berpotensi membahayakan keselamatan.';
     if (/foto|gambar|lampiran/.test(text)) return 'Foto kerusakan bersifat opsional, tetapi dapat membantu teknisi memahami masalah. Gunakan kolom Lampiran Visual sebelum mengirim laporan.';
     if (/status|lacak laporan|id transaksi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID transaksi. YOKI belum dapat melihat status laporan secara langsung.';
     return null;
