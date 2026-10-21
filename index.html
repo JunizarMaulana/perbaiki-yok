@@ -145,7 +145,59 @@
             </form>
         </div>
     </section>
-
+<!-- Live System Feed (Komentar Testimoni) -->
+    <section class="max-w-2xl mx-auto px-4 pb-12 w-full animate-fade-in" style="animation-delay: 0.4s; opacity: 0;">
+        <div class="glass-card rounded-2xl p-5 border-t border-orange-500/20 bg-black/40">
+            <h3 class="text-orange-400 font-mono text-xs mb-4 flex items-center tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span> 
+                LIVE_LOG // TESTIMONI_PELAPOR
+            </h3>
+            <div class="space-y-3 font-mono text-[11px] md:text-xs">
+                <!-- Komentar 1 -->
+                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
+                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Reza (Gedung A)</span> - Kelistrikan <br>
+                    <span class="italic opacity-80">> "Gila cepat banget! Baru lapor 30 menit teknisi langsung datang perbaiki lampu mati. Mantap Junizar!"</span>
+                </div>
+                <!-- Komentar 2 -->
+                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
+                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Siti (Lab Komputer)</span> - IT / Jaringan <br>
+                    <span class="italic opacity-80">> "Sistem lapornya canggih banget ada GPS nya. WiFi lab langsung normal kembali. Thank you!"</span>
+                </div>
+                <!-- Komentar 3 -->
+                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
+                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Dimas (Parkiran)</span> - Fasilitas Umum <br>
+                    <span class="italic opacity-80">> "Pelayanan VIP. Lapor keran air bocor pagi, langsung dieksekusi tanpa basa basi. Bintang 5!"</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Modal Struk / Resi Pengiriman (Tersembunyi Awalnya) -->
+    <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card max-w-sm w-full rounded-2xl border border-orange-500 p-6 relative overflow-hidden shadow-[0_0_40px_rgba(255,115,0,0.4)] transform scale-100">
+            <!-- Hiasan Barcode Atas -->
+            <div class="w-full h-8 mb-4 border-b border-dashed border-orange-500/50 flex flex-col justify-center gap-1 opacity-50">
+                <div class="w-full h-1 bg-orange-400"></div><div class="w-4/5 h-0.5 bg-orange-400"></div><div class="w-full h-1.5 bg-orange-400"></div>
+            </div>
+            
+            <h2 class="text-center text-xl font-bold text-white tracking-widest mb-1">TRANSMISI_SUKSES</h2>
+            <p class="text-center text-orange-400 font-mono text-xs mb-6">ID TRX: <span id="strukID"></span></p>
+            
+            <div class="space-y-3 font-mono text-sm text-slate-300 border-l border-orange-500/30 pl-3">
+                <p><span class="text-orange-500/70 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-white font-bold uppercase"></span></p>
+                <p><span class="text-orange-500/70 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-white"></span></p>
+                <p><span class="text-orange-500/70 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-white"></span></p>
+                <div class="mt-4 p-3 bg-orange-950/40 border border-orange-500/40 rounded">
+                    <p class="text-orange-500/70 text-[10px] mb-1"><i class="fa-solid fa-stopwatch mr-1"></i> ESTIMASI EKSEKUSI:</p>
+                    <p id="strukJamEksekusi" class="text-orange-400 font-bold text-lg animate-pulse"></p>
+                    <p class="text-[9px] text-orange-300/70 mt-1">*Tim akan tiba di lokasi pada atau sebelum waktu di atas.</p>
+                </div>
+            </div>
+            
+            <button onclick="tutupStruk()" class="mt-6 w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 rounded-xl transition duration-300 text-sm tracking-widest border border-orange-400/50">
+                TUTUP & KEMBALI
+            </button>
+        </div>
+    </div>
     <!-- Footer -->
     <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-white/40">
         <p>&copy; 2026 PERBAIKI YOK. All rights reserved.</p>
