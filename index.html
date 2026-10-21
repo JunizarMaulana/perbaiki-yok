@@ -89,7 +89,7 @@
                 <!-- 01. Nama -->
                 <div class="group">
                     <label for="nama" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">01 // Nama Pelapor</label>
-                    <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder=" Nama Pelapor : ValtBona ">
+                    <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh Nama Pelapor : ValtBona ">
                 </div>
 
                 <!-- 02. Kategori -->
@@ -108,7 +108,7 @@
 
                 <!-- 02B. Prioritas -->
                 <div class="group">
-                    <label for="prioritas" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">02 // Tingkat Prioritas</label>
+                    <label for="prioritas" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Tingkat Prioritas</label>
                     <select id="prioritas" name="prioritas" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
                         <option value="Normal" class="bg-slate-900">🟢 Normal — tidak membahayakan</option>
                         <option value="Penting" class="bg-slate-900">🟠 Penting — mengganggu aktivitas</option>
@@ -119,9 +119,9 @@
 
                 <!-- 03. Lokasi -->
                 <div class="group">
-                    <label for="lokasi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Koordinat Lokasi</label>
+                    <label for="lokasi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">04 // Koordinat Lokasi</label>
                     <div class="flex gap-2">
-                        <input type="text" id="lokasi" name="lokasi" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder=" Klik Logo GPS Untuk Kodrinat Wilaya ➔">
+                        <input type="text" id="lokasi" name="lokasi" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder=" Klik Logo GPS Untuk Koordinat Lokasi ➔">
                         <button type="button" id="btnLokasi" class="bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)] hover:shadow-[0_0_15px_rgba(255,115,0,0.4)]" title="Dapatkan Titik Maps Saat Ini">
                             <i class="fa-solid fa-location-crosshairs text-xl"></i>
                         </button>
@@ -133,13 +133,13 @@
 
                 <!-- 04. Deskripsi -->
                 <div class="group">
-                    <label for="deskripsi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">04 // Detail Laporan</label>
+                    <label for="deskripsi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Detail Laporan</label>
                     <textarea id="deskripsi" name="deskripsi" rows="3" required minlength="10" maxlength="1000" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="> Jelaskan jenis kerusakan, titik lokasi, dan kondisi saat ini..."></textarea>
                 </div>
 
                 <!-- 05. Foto -->
                 <div class="group">
-                    <label for="foto" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Lampiran Visual (Opsional)</label>
+                    <label for="foto" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">06 // Lampiran Visual (Opsional)</label>
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/40 text-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-500/20 file:text-orange-400 hover:file:bg-orange-500 hover:file:text-white cursor-pointer">
                     <div id="photoPreview" class="hidden mt-3 p-3 rounded-xl border border-orange-500/30 bg-black/30">
                         <img id="photoPreviewImage" alt="Pratinjau foto kerusakan" class="w-full max-h-56 object-contain rounded-lg">
