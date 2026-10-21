@@ -3,7 +3,7 @@
    Tema: Blue Glassmorphism & Smooth Animations
    ======================================================== */
 
-/* 1. ANIMASI BACKGROUND GRADIENT (TEMA HITAM) */
+/* 1. ANIMAsI BACKGROUND GRADIENT (TEMA HITAM) */
 .bg-animated {
     /* Perpaduan warna hitam pekat dan abu-abu sangat gelap */
     background: linear-gradient(-45deg, #000000, #121212, #0a0a0a, #1a1a1a, #000000);
