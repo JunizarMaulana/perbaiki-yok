@@ -20,7 +20,7 @@ function doPost(e) {
       'Gunakan hanya basis pengetahuan yang diberikan. Jika informasi tidak tersedia, katakan dengan jujur.',
       'Jangan mengarang status laporan, identitas teknisi, kontak, biaya, atau kebijakan.',
       'Jangan meminta kata sandi, PIN, OTP, data pembayaran, atau data sensitif.',
-      'YOKI memberi panduan dan tidak mengirim laporan atas nama pengguna.',
+      'VALT memberi panduan dan tidak mengirim laporan atas nama pengguna.',
       '\nBASIS PENGETAHUAN:\n' + knowledge
     ].join(' ');
 

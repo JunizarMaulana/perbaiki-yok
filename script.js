@@ -21,6 +21,10 @@ updateClock();
 (function(){
     var cv = document.getElementById('cursorCanvas');
     if(!cv) return; // Jika canvas tidak ditemukan, hentikan script kursor
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) {
+        cv.style.display = 'none';
+        return;
+    }
     var ctx = cv.getContext('2d');
     var W, H, dpr;
     function resize(){
@@ -162,20 +166,18 @@ if (btnLokasi && inputLokasi) {
 // ==========================================
 // 4. FUNGSI STRUK DIGITAL (MODAL)
 // ==========================================
-function tampilkanStruk(nama, kategori, prioritas, reportId) {
+function tampilkanStruk(nama, kontak, kategori, prioritas, reportId) {
     const modal = document.getElementById('modalStruk');
     const now = new Date();
     
     const jamKirim = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-    now.setMinutes(now.getMinutes() + 45); // Tambah 45 Menit Estimasi
-    const jamEksekusi = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-
     document.getElementById('strukNama').innerText = nama;
+    document.getElementById('strukKontak').innerText = kontak;
     document.getElementById('strukKategori').innerText = kategori;
     document.getElementById('strukPrioritas').innerText = prioritas;
     document.getElementById('strukJamKirim').innerText = jamKirim + ' WITA';
-    document.getElementById('strukJamEksekusi').innerText = jamEksekusi + ' WITA';
     document.getElementById('strukID').innerText = reportId;
+    document.getElementById('strukWhatsapp').href = `https://wa.me/6282126242592?text=${encodeURIComponent(`Halo PERBAIKI YOK, saya ingin mengonfirmasi laporan ${reportId} atas nama ${nama}.`)}`;
 
     modal.classList.remove('hidden');
     setTimeout(() => modal.classList.remove('opacity-0'), 10);
@@ -255,6 +257,7 @@ if (formPerbaikan) {
         const dataLaporan = {
             reportId: reportId,
             nama: document.getElementById('nama').value,
+            kontak: document.getElementById('kontak').value,
             kategori: document.getElementById('kategori').value,
             prioritas: document.getElementById('prioritas').value,
             lokasi: document.getElementById('lokasi').value,
@@ -265,14 +268,17 @@ if (formPerbaikan) {
         };
 
         function kirimKeGoogle(data) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 20000);
             fetch(urlGoogleScript, {
                 method: 'POST',
-                mode: 'no-cors', 
+                mode: 'no-cors',
+                signal: controller.signal,
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(data)
             })
             .then(() => {
-                tampilkanStruk(dataLaporan.nama, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
+                tampilkanStruk(dataLaporan.nama, dataLaporan.kontak, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
                 formPerbaikan.reset();
                 photoPreview.classList.add('hidden');
                 photoPreviewImage.removeAttribute('src');
@@ -285,11 +291,12 @@ if (formPerbaikan) {
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('Gagal mengirim. Pastikan internet Anda lancar.');
+                alert(error.name === 'AbortError' ? 'Pengiriman terlalu lama. Periksa koneksi lalu coba kembali.' : 'Gagal mengirim. Pastikan internet Anda lancar.');
             })
             .finally(() => {
+                clearTimeout(timeout);
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Transmisikan Laporan';
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan';
             });
         }
 
@@ -305,7 +312,7 @@ if (formPerbaikan) {
                 .catch(() => {
                     alert('Foto gagal diproses. Coba gunakan foto lain.');
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Transmisikan Laporan';
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan';
                 });
         } else {
             kirimKeGoogle(dataLaporan);
@@ -323,20 +330,20 @@ PERBAIKI YOK adalah website layanan pengaduan kerusakan dan permintaan perbaikan
 
 Cara membuat laporan:
 1. Buka bagian FORM_PENGADUAN atau tekan tombol EKSEKUSI pada header.
-2. Isi nama pelapor.
+2. Isi nama dan nomor WhatsApp pelapor yang aktif.
 3. Pilih kategori kerusakan.
 4. Isi lokasi secara manual atau tekan tombol target GPS untuk membuat tautan Google Maps. Browser akan meminta izin lokasi.
 5. Jelaskan detail kerusakan dengan jelas.
 6. Tambahkan foto kerusakan bila ada; foto bersifat opsional.
-7. Tekan tombol Transmisikan Laporan.
+7. Tekan tombol Kirim Laporan.
 
 Kategori yang tersedia: Fasilitas Umum atau Gedung, Kelistrikan atau Lampu, Saluran Air atau Plumbing, IT atau Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.
 
 Prioritas laporan: Normal untuk kondisi yang tidak membahayakan, Penting untuk gangguan aktivitas, dan Darurat untuk kondisi yang berpotensi membahayakan keselamatan.
 
-Setelah pengiriman, sistem menampilkan struk digital berisi ID transaksi, nama pelapor, kategori, jam pengiriman, dan estimasi eksekusi. Estimasi yang ditampilkan oleh website adalah 45 menit setelah laporan dikirim, tetapi waktu nyata dapat bergantung pada kondisi dan ketersediaan teknisi.
+Setelah pengiriman, sistem menampilkan struk digital berisi ID referensi, nama pelapor, kategori, dan jam pengiriman. Pelapor dapat memakai tombol WhatsApp pada struk untuk mengonfirmasi laporan kepada tim. Waktu penanganan bergantung pada antrean, lokasi, prioritas, dan ketersediaan teknisi, sehingga tidak dijamin dalam jumlah menit tertentu.
 
-YOKI hanya memberikan panduan penggunaan website dan informasi layanan. YOKI tidak dapat melihat status laporan, mengubah laporan, menjamin kedatangan teknisi, atau mengirim laporan atas nama pengguna. Pengguna harus memakai formulir utama untuk mengirim laporan.
+VALT hanya memberikan panduan penggunaan website dan informasi layanan. VALT tidak dapat melihat status laporan, mengubah laporan, menjamin kedatangan teknisi, atau mengirim laporan atas nama pengguna. Pengguna harus memakai formulir utama untuk mengirim laporan.
 `;
 
 const chatbotWidget = document.getElementById('chatbotWidget');
@@ -393,13 +400,13 @@ function setChatbotBusy(busy) {
 
 function getLocalKnowledgeAnswer(question) {
     const text = question.toLowerCase();
-    if (/cara|lapor|form|kirim/.test(text)) return 'Untuk membuat laporan, tekan tombol EKSEKUSI atau buka FORM_PENGADUAN. Isi nama, pilih kategori, masukkan lokasi, jelaskan kerusakan, tambahkan foto bila ada, lalu tekan Transmisikan Laporan.';
+    if (/cara|lapor|form|kirim/.test(text)) return 'Untuk membuat laporan, tekan tombol EKSEKUSI atau buka FORM_PENGADUAN. Isi nama dan nomor WhatsApp aktif, pilih kategori, masukkan lokasi, jelaskan kerusakan, tambahkan foto bila ada, lalu tekan Kirim Laporan.';
     if (/kategori|jenis|kerusakan apa/.test(text)) return 'Kategori yang tersedia adalah Fasilitas Umum/Gedung, Kelistrikan/Lampu, Saluran Air/Plumbing, IT/Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.';
     if (/gps|lokasi|maps|koordinat|kordinat/.test(text)) return 'Tekan tombol target GPS di samping kolom lokasi, lalu izinkan akses lokasi pada browser. Sistem akan memasukkan tautan Google Maps secara otomatis. Anda juga dapat mengisi lokasi secara manual.';
-    if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Website menampilkan estimasi eksekusi 45 menit setelah laporan dikirim. Waktu nyata dapat berubah sesuai kondisi dan ketersediaan teknisi.';
+    if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Waktu penanganan bergantung pada antrean, lokasi, tingkat prioritas, dan ketersediaan teknisi. Gunakan tombol WhatsApp dengan menyertakan ID referensi untuk meminta konfirmasi dari tim.';
     if (/prioritas|darurat|penting|normal/.test(text)) return 'Pilih Normal jika tidak membahayakan, Penting jika mengganggu aktivitas, dan Darurat hanya jika kondisi berpotensi membahayakan keselamatan.';
     if (/foto|gambar|lampiran/.test(text)) return 'Foto kerusakan bersifat opsional, tetapi dapat membantu teknisi memahami masalah. Gunakan kolom Lampiran Visual sebelum mengirim laporan.';
-    if (/status|lacak laporan|id transaksi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID transaksi. VALT belum dapat melihat status laporan secara langsung.';
+    if (/status|lacak laporan|id transaksi|id referensi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID referensi. VALT belum dapat melihat status secara langsung; gunakan tombol WhatsApp pada struk untuk mengonfirmasi laporan kepada tim.';
     return null;
 }
 
@@ -411,8 +418,12 @@ async function askYoki(rawQuestion) {
     chatbotInput.style.height = 'auto';
 
     const localAnswer = getLocalKnowledgeAnswer(question);
+    if (localAnswer) {
+        addChatbotMessage(localAnswer, 'bot');
+        return;
+    }
     if (!CHATBOT_API_URL) {
-        addChatbotMessage(localAnswer || 'Informasi itu belum tersedia pada panduan PERBAIKI YOK. Saya dapat membantu tentang cara melapor, kategori kerusakan, lokasi GPS, foto, estimasi, dan ID transaksi.', 'bot');
+        addChatbotMessage('Informasi itu belum tersedia pada panduan PERBAIKI YOK. Saya dapat membantu tentang cara melapor, kategori kerusakan, lokasi GPS, foto, estimasi, dan ID referensi.', 'bot');
         return;
     }
 
@@ -432,7 +443,7 @@ async function askYoki(rawQuestion) {
     } catch (error) {
         console.error('VALT chatbot error:', error);
         typing.remove();
-        addChatbotMessage(localAnswer || 'Maaf, koneksi AI sedang terganggu. Silakan gunakan formulir utama atau coba kembali nanti.', 'bot', true);
+        addChatbotMessage('Maaf, koneksi AI sedang terganggu. Saya masih dapat membantu tentang cara melapor, kategori, GPS, foto, estimasi, dan ID referensi.', 'bot', true);
     } finally {
         setChatbotBusy(false);
         chatbotInput.focus();
