@@ -1,5 +1,5 @@
 /**
- * Backend aman untuk chatbot YOKI di Google Apps Script.
+ * Backend aman untuk chatbot Valt di Google Apps Script.
  * Simpan GEMINI_API_KEY melalui Project Settings > Script Properties.
  * Jangan menulis API key langsung di file ini atau repositori GitHub.
  */
@@ -15,7 +15,7 @@ function doPost(e) {
     if (!apiKey) return jsonResponse({ error: 'GEMINI_API_KEY belum diatur.' });
 
     const systemInstruction = [
-      'Anda adalah YOKI, asisten virtual resmi website PERBAIKI YOK.',
+      'Anda adalah VALT, asisten virtual resmi website PERBAIKI YOK.',
       'Jawab dalam bahasa Indonesia dengan ramah, ringkas, dan jelas, maksimal dua paragraf.',
       'Gunakan hanya basis pengetahuan yang diberikan. Jika informasi tidak tersedia, katakan dengan jujur.',
       'Jangan mengarang status laporan, identitas teknisi, kontak, biaya, atau kebijakan.',
