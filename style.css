@@ -10,12 +10,27 @@
     100% { background-position: 0% 50%; }
 }
 .bg-animated {
-    /* Perpaduan warna hitam, biru lembayung gelap (midnight blue), dan ungu sangat pekat */
+    /* Perpaduan warna hitam, biru lembayung gelap, dan ungu pekat */
     background: linear-gradient(-45deg, #050505, #0f0c20, #081228, #13081a, #000000);
     background-size: 400% 400%;
     animation: gradientMove 15s ease infinite;
+    position: relative; /* Wajib ada untuk menahan gambar grid */
 }
 
+/* TAMBAHAN: TEKSTUR GRID (gradient.png) DI LATAR BELAKANG */
+.bg-animated::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('gradient.png'); /* Memanggil gambar Anda */
+    background-repeat: repeat; /* Membuat gambar tersusun penuh */
+    opacity: 0.08; /* Transparansi sangat rendah (8%) agar garis putihnya samar menyatu dengan background gelap */
+    pointer-events: none; /* Agar gambar tidak menghalangi klik tombol */
+    z-index: 0; /* Berada di lapisan paling bawah */
+}
 /* 2. EFEK GLASSMORPHISM (KACA GELAP & GLOW ORANGE) */
 .glass-card {
     background: rgba(15, 15, 20, 0.7);
