@@ -249,3 +249,143 @@ if (formPerbaikan) {
         }
     });
 }
+
+// ==========================================
+// 6. CHATBOT MASKOT YOKI
+// ==========================================
+const CHATBOT_API_URL = ''; // Isi dengan URL Web App Google Apps Script dari chatbot-backend.gs
+
+const PERBAIKI_YOK_KNOWLEDGE = `
+PERBAIKI YOK adalah website layanan pengaduan kerusakan dan permintaan perbaikan yang mengirimkan laporan pengguna kepada tim teknisi.
+
+Cara membuat laporan:
+1. Buka bagian FORM_PENGADUAN atau tekan tombol EKSEKUSI pada header.
+2. Isi nama pelapor.
+3. Pilih kategori kerusakan.
+4. Isi lokasi secara manual atau tekan tombol target GPS untuk membuat tautan Google Maps. Browser akan meminta izin lokasi.
+5. Jelaskan detail kerusakan dengan jelas.
+6. Tambahkan foto kerusakan bila ada; foto bersifat opsional.
+7. Tekan tombol Transmisikan Laporan.
+
+Kategori yang tersedia: Fasilitas Umum atau Gedung, Kelistrikan atau Lampu, Saluran Air atau Plumbing, IT atau Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.
+
+Setelah pengiriman, sistem menampilkan struk digital berisi ID transaksi, nama pelapor, kategori, jam pengiriman, dan estimasi eksekusi. Estimasi yang ditampilkan oleh website adalah 45 menit setelah laporan dikirim, tetapi waktu nyata dapat bergantung pada kondisi dan ketersediaan teknisi.
+
+YOKI hanya memberikan panduan penggunaan website dan informasi layanan. YOKI tidak dapat melihat status laporan, mengubah laporan, menjamin kedatangan teknisi, atau mengirim laporan atas nama pengguna. Pengguna harus memakai formulir utama untuk mengirim laporan.
+`;
+
+const chatbotWidget = document.getElementById('chatbotWidget');
+const chatbotPanel = document.getElementById('chatbotPanel');
+const chatbotLauncher = document.getElementById('chatbotLauncher');
+const chatbotClose = document.getElementById('chatbotClose');
+const chatbotForm = document.getElementById('chatbotForm');
+const chatbotInput = document.getElementById('chatbotInput');
+const chatbotSend = document.getElementById('chatbotSend');
+const chatbotMessages = document.getElementById('chatbotMessages');
+const chatbotQuickButtons = Array.from(document.querySelectorAll('[data-chat-question]'));
+let chatbotConversation = [];
+let chatbotBusy = false;
+
+function setChatbotOpen(open) {
+    chatbotWidget.classList.toggle('is-open', open);
+    chatbotPanel.setAttribute('aria-hidden', String(!open));
+    chatbotLauncher.setAttribute('aria-expanded', String(open));
+    chatbotLauncher.querySelector('.chatbot-notification').style.display = open ? 'none' : '';
+    if (open) setTimeout(() => chatbotInput.focus(), 220);
+}
+
+function addChatbotMessage(text, role, isError = false) {
+    const message = document.createElement('div');
+    message.className = `chat-message ${role}${isError ? ' error' : ''}`;
+    if (role === 'bot') {
+        const label = document.createElement('span');
+        label.className = 'chat-message-label';
+        label.textContent = 'YOKI';
+        message.appendChild(label);
+    }
+    message.appendChild(document.createTextNode(text));
+    chatbotMessages.appendChild(message);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    return message;
+}
+
+function addChatbotTyping() {
+    const message = document.createElement('div');
+    message.className = 'chat-message bot';
+    message.innerHTML = '<span class="chat-message-label">YOKI // MEMPROSES</span><span class="chatbot-typing" aria-label="YOKI sedang merumuskan jawaban"><i></i><i></i><i></i></span>';
+    chatbotMessages.appendChild(message);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    return message;
+}
+
+function setChatbotBusy(busy) {
+    chatbotBusy = busy;
+    chatbotInput.disabled = busy;
+    chatbotSend.disabled = busy;
+    chatbotQuickButtons.forEach(button => { button.disabled = busy; });
+    chatbotMessages.setAttribute('aria-busy', String(busy));
+}
+
+function getLocalKnowledgeAnswer(question) {
+    const text = question.toLowerCase();
+    if (/cara|lapor|form|kirim/.test(text)) return 'Untuk membuat laporan, tekan tombol EKSEKUSI atau buka FORM_PENGADUAN. Isi nama, pilih kategori, masukkan lokasi, jelaskan kerusakan, tambahkan foto bila ada, lalu tekan Transmisikan Laporan.';
+    if (/kategori|jenis|kerusakan apa/.test(text)) return 'Kategori yang tersedia adalah Fasilitas Umum/Gedung, Kelistrikan/Lampu, Saluran Air/Plumbing, IT/Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.';
+    if (/gps|lokasi|maps|koordinat|kordinat/.test(text)) return 'Tekan tombol target GPS di samping kolom lokasi, lalu izinkan akses lokasi pada browser. Sistem akan memasukkan tautan Google Maps secara otomatis. Anda juga dapat mengisi lokasi secara manual.';
+    if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Website menampilkan estimasi eksekusi 45 menit setelah laporan dikirim. Waktu nyata dapat berubah sesuai kondisi dan ketersediaan teknisi.';
+    if (/foto|gambar|lampiran/.test(text)) return 'Foto kerusakan bersifat opsional, tetapi dapat membantu teknisi memahami masalah. Gunakan kolom Lampiran Visual sebelum mengirim laporan.';
+    if (/status|lacak laporan|id transaksi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID transaksi. YOKI belum dapat melihat status laporan secara langsung.';
+    return null;
+}
+
+async function askYoki(rawQuestion) {
+    const question = rawQuestion.trim();
+    if (!question || chatbotBusy) return;
+    addChatbotMessage(question, 'user');
+    chatbotInput.value = '';
+    chatbotInput.style.height = 'auto';
+
+    const localAnswer = getLocalKnowledgeAnswer(question);
+    if (!CHATBOT_API_URL) {
+        addChatbotMessage(localAnswer || 'Informasi itu belum tersedia pada panduan PERBAIKI YOK. Saya dapat membantu tentang cara melapor, kategori kerusakan, lokasi GPS, foto, estimasi, dan ID transaksi.', 'bot');
+        return;
+    }
+
+    setChatbotBusy(true);
+    const typing = addChatbotTyping();
+    try {
+        const response = await fetch(CHATBOT_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ question, knowledge: PERBAIKI_YOK_KNOWLEDGE, conversation: chatbotConversation.slice(-8) })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.answer) throw new Error(data.error || 'Respons chatbot tidak valid.');
+        typing.remove();
+        addChatbotMessage(data.answer, 'bot');
+        chatbotConversation.push({ role: 'user', text: question }, { role: 'model', text: data.answer });
+    } catch (error) {
+        console.error('YOKI chatbot error:', error);
+        typing.remove();
+        addChatbotMessage(localAnswer || 'Maaf, koneksi AI sedang terganggu. Silakan gunakan formulir utama atau coba kembali nanti.', 'bot', true);
+    } finally {
+        setChatbotBusy(false);
+        chatbotInput.focus();
+    }
+}
+
+if (chatbotWidget) {
+    chatbotLauncher.addEventListener('click', () => setChatbotOpen(!chatbotWidget.classList.contains('is-open')));
+    chatbotClose.addEventListener('click', () => setChatbotOpen(false));
+    chatbotForm.addEventListener('submit', event => { event.preventDefault(); askYoki(chatbotInput.value); });
+    chatbotInput.addEventListener('input', () => {
+        chatbotInput.style.height = 'auto';
+        chatbotInput.style.height = `${Math.min(chatbotInput.scrollHeight, 88)}px`;
+    });
+    chatbotInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            chatbotForm.requestSubmit();
+        }
+    });
+    chatbotQuickButtons.forEach(button => button.addEventListener('click', () => askYoki(button.dataset.chatQuestion)));
+}

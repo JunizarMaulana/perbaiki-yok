@@ -108,6 +108,156 @@ h1 span.text-transparent {
     transform: translateX(0) scale(1);
 }
 
+/* 7. WIDGET CHATBOT MASKOT YOKI */
+.chatbot-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.chatbot-launcher {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-left: auto;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1b0c03;
+    border: 2px solid #ff7300;
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(255, 115, 0, .55), 0 12px 35px rgba(0, 0, 0, .45);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.chatbot-launcher:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 30px rgba(255, 115, 0, .85), 0 14px 40px rgba(0, 0, 0, .5);
+}
+
+.chatbot-launcher img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+}
+
+.chatbot-notification {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #ff4d00;
+    border: 2px solid #09090b;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.chatbot-widget .mascot-tooltip-right {
+    position: absolute;
+    right: 84px;
+    bottom: 17px;
+    padding: 10px 14px;
+    color: #fb923c;
+    background: rgba(5, 5, 8, .94);
+    border: 1px solid rgba(249, 115, 22, .55);
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(255, 115, 0, .28);
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.chatbot-panel {
+    position: absolute;
+    right: 0;
+    bottom: 88px;
+    width: min(390px, calc(100vw - 32px));
+    height: min(590px, calc(100vh - 130px));
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    background: rgba(7, 8, 14, .97);
+    border: 1px solid rgba(249, 115, 22, .65);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 115, 0, .26), 0 24px 70px rgba(0, 0, 0, .62);
+    transform: translateY(16px) scale(.96);
+    transform-origin: bottom right;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+
+.chatbot-widget.is-open .chatbot-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.chatbot-widget.is-open .mascot-tooltip-right { display: none; }
+
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(124, 45, 18, .95), rgba(24, 24, 27, .98));
+    border-bottom: 1px solid rgba(249, 115, 22, .35);
+}
+
+.chatbot-header-avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 2px solid #fb923c;
+    border-radius: 14px;
+}
+
+.chatbot-header h2 { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 900; letter-spacing: .07em; }
+.chatbot-header p { display: flex; align-items: center; gap: 7px; margin: 4px 0 0; color: #cbd5e1; font-size: 11px; }
+.chatbot-header p span { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 9px #22c55e; }
+.chatbot-close { width: 34px; height: 34px; margin-left: auto; color: #fdba74; background: rgba(0,0,0,.25); border: 1px solid rgba(249,115,22,.35); border-radius: 10px; cursor: pointer; }
+
+.chatbot-quick { display: flex; gap: 7px; padding: 11px 13px; overflow-x: auto; border-bottom: 1px solid rgba(249, 115, 22, .18); scrollbar-width: thin; }
+.chatbot-quick button { flex: 0 0 auto; padding: 8px 10px; color: #fed7aa; background: rgba(124,45,18,.22); border: 1px solid rgba(249,115,22,.3); border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.chatbot-quick button:hover { background: rgba(249,115,22,.28); border-color: #f97316; }
+
+.chatbot-messages { min-height: 0; padding: 16px 14px; overflow-y: auto; background: radial-gradient(circle at top right, rgba(124,45,18,.13), transparent 38%); }
+.chat-message { max-width: 84%; margin-bottom: 13px; padding: 11px 13px; color: #e2e8f0; background: rgba(30,41,59,.74); border: 1px solid rgba(148,163,184,.17); border-radius: 15px 15px 15px 4px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.chat-message.user { margin-left: auto; color: #fff; background: linear-gradient(135deg,#ea580c,#c2410c); border-color: rgba(251,146,60,.55); border-radius: 15px 15px 4px 15px; }
+.chat-message.error { color: #fecaca; background: rgba(127,29,29,.35); border-color: rgba(248,113,113,.4); }
+.chat-message-label { display: block; margin-bottom: 5px; color: #fb923c; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 900; letter-spacing: .08em; }
+
+.chatbot-typing { display: inline-flex; gap: 4px; }
+.chatbot-typing i { width: 6px; height: 6px; background: #fb923c; border-radius: 50%; animation: chatbotDot 1s infinite ease-in-out; }
+.chatbot-typing i:nth-child(2) { animation-delay: .14s; } .chatbot-typing i:nth-child(3) { animation-delay: .28s; }
+@keyframes chatbotDot { 0%,60%,100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+
+.chatbot-composer { display: flex; align-items: flex-end; gap: 8px; margin: 0 12px 8px; padding: 7px 7px 7px 12px; background: rgba(15,23,42,.88); border: 1px solid rgba(249,115,22,.3); border-radius: 15px; }
+.chatbot-composer:focus-within { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,.12); }
+.chatbot-composer textarea { width: 100%; max-height: 88px; min-height: 38px; padding: 9px 0; resize: none; color: #f8fafc; background: transparent; border: 0; outline: 0; line-height: 1.4; font-size: 13px; }
+.chatbot-composer textarea::placeholder { color: #64748b; }
+.chatbot-composer button { width: 40px; height: 40px; flex: 0 0 auto; color: #fff; background: #ea580c; border: 0; border-radius: 11px; cursor: pointer; }
+.chatbot-composer button:disabled, .chatbot-quick button:disabled, .chatbot-composer textarea:disabled { opacity: .5; cursor: wait; }
+.chatbot-disclaimer { margin: 0 12px 10px; color: #64748b; font-size: 9px; text-align: center; }
+
+@media (max-width: 520px) {
+    .chatbot-widget { right: 12px; bottom: 12px; }
+    .chatbot-panel { position: fixed; inset: 10px; width: auto; height: auto; bottom: 10px; border-radius: 18px; transform-origin: bottom right; }
+    .chatbot-launcher { width: 64px; height: 64px; }
+    .chatbot-widget .mascot-tooltip-right { right: 73px; bottom: 13px; }
+}
+
 /* 7. KUSTOMISASI SCROLLBAR (TEMA GELAP ORANYE) */
 ::-webkit-scrollbar {
     width: 8px;

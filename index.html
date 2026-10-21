@@ -177,16 +177,49 @@
         <p class="mt-1">&copy; Hak Cipta. Junizar Maulana.</p>
     </footer>
 
-    <!-- Maskot Melayang Pojok Kanan Bawah (Tema Cyber-Tech) -->
-    <div class="mascot-container fixed bottom-6 right-6 z-50 animate-float cursor-pointer">
-        <div class="mascot-tooltip-right absolute right-20 bottom-3 bg-black/80 text-orange-400 text-sm font-bold py-2 px-4 rounded-xl shadow-[0_0_15px_rgba(255,115,0,0.5)] border border-orange-500/50 whitespace-nowrap font-mono">
-            "Sistem Siap Eksekusi"
-            <div class="absolute w-3 h-3 bg-black transform rotate-45 -right-1.5 top-1/2 -translate-y-1/2 border-r border-t border-orange-500/50"></div>
-        </div>
-        <div class="bg-orange-950/80 w-16 h-16 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.8)] transition duration-300 border-2 border-orange-500 overflow-hidden">
-            <img src="maskot.png" alt="Maskot Junizar" class="w-full h-full object-cover object-top">
-        </div>
-    </div>
+    <!-- Chatbot Maskot PERBAIKI YOK -->
+    <aside class="chatbot-widget" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
+        <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
+            <header class="chatbot-header">
+                <img src="maskot.png" alt="Maskot YOKI" class="chatbot-header-avatar">
+                <div>
+                    <h2>YOKI // ASISTEN AI</h2>
+                    <p><span></span> Sistem bantuan aktif</p>
+                </div>
+                <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Tutup chatbot">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <div class="chatbot-quick" aria-label="Pertanyaan cepat">
+                <button type="button" data-chat-question="Bagaimana cara membuat laporan kerusakan?">Cara melapor</button>
+                <button type="button" data-chat-question="Kategori kerusakan apa saja yang tersedia?">Kategori</button>
+                <button type="button" data-chat-question="Bagaimana cara menggunakan lokasi GPS?">Lokasi GPS</button>
+                <button type="button" data-chat-question="Berapa estimasi teknisi datang?">Estimasi</button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-busy="false">
+                <div class="chat-message bot">
+                    <span class="chat-message-label">YOKI</span>
+                    Halo! Saya YOKI, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
+                </div>
+            </div>
+
+            <form class="chatbot-composer" id="chatbotForm">
+                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk YOKI" required></textarea>
+                <button type="submit" id="chatbotSend" aria-label="Kirim pesan">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+            <p class="chatbot-disclaimer">YOKI memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
+        </section>
+
+        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya YOKI!</div>
+        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot YOKI" aria-expanded="false">
+            <img src="maskot.png" alt="Maskot YOKI">
+            <span class="chatbot-notification">1</span>
+        </button>
+    </aside>
 
     <!-- Hubungkan ke file script.js -->
     <script src="script.js"></script>
