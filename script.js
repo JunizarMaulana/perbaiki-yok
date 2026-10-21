@@ -111,24 +111,6 @@
     }
     requestAnimationFrame(frame);
 })();
-});
-// ==========================================
-// FITUR JAM DIGITAL & STATUS SISTEM
-// ==========================================
-function updateClock() {
-    const now = new Date();
-    const jam = now.getHours().toString().padStart(2, '0');
-    const menit = now.getMinutes().toString().padStart(2, '0');
-    const detik = now.getSeconds().toString().padStart(2, '0');
-    
-    const clockElement = document.getElementById('liveClock');
-    if (clockElement) {
-        clockElement.innerText = `SYS.ONLINE // ${jam}:${menit}:${detik} WITA`;
-    }
-}
-// Jalankan jam setiap 1 detik
-setInterval(updateClock, 1000);
-updateClock();
 // ==========================================
 // 1. FITUR LACAK LOKASI OTOMATIS (GPS)
 // ==========================================
