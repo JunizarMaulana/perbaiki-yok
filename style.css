@@ -97,7 +97,7 @@ body::after {
     z-index: 1;
     
     /* Warna Orange Menyala (Radius diperbesar jadi 400px, warna dipertegas) */
-    background: radial-gradient(circle 400px at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(255, 115, 0, 0.35), transparent 70%);
+    background: radial-gradient(circle 400px at var(--cursor-x, 30%) var(--cursor-y, 20%), rgba(255, 115, 0, 0.35), transparent 50%);
     
     /* Kunci Cahayanya: Efek screen membuat warna orange membaur bercahaya (glowing) dengan background hitam */
     mix-blend-mode: screen; 
