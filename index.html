@@ -154,34 +154,7 @@
             <article class="service-step"><span>04</span><i class="fa-solid fa-circle-check"></i><h3>Selesai</h3><p>Simpan ID laporan sebagai referensi penanganan.</p></article>
         </div>
     </section>
-
-    <!-- Live System Feed (Komentar Testimoni) -->
-    <section class="max-w-2xl mx-auto px-4 pb-12 w-full animate-fade-in" style="animation-delay: 0.4s; opacity: 0;">
-        <div class="glass-card rounded-2xl p-5 border-t border-orange-500/20 bg-black/40">
-            <h3 class="text-orange-400 font-mono text-xs mb-4 flex items-center tracking-widest">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span> 
-                LIVE_LOG // TESTIMONI_PELAPOR
-            </h3>
-            <div class="space-y-3 font-mono text-[11px] md:text-xs">
-                <!-- Komentar 1 -->
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Reza (Gedung A)</span> - Kelistrikan <br>
-                    <span class="italic opacity-80">> "Gila cepat banget! Baru lapor 30 menit teknisi langsung datang perbaiki lampu mati. Mantap Junizar!"</span>
-                </div>
-                <!-- Komentar 2 -->
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Siti (Lab Komputer)</span> - IT / Jaringan <br>
-                    <span class="italic opacity-80">> "Sistem lapornya canggih banget ada GPS nya. WiFi lab langsung normal kembali. Thank you!"</span>
-                </div>
-                <!-- Komentar 3 -->
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[SELESAI]</span> <span class="text-orange-300">Dimas (Parkiran)</span> - Fasilitas Umum <br>
-                    <span class="italic opacity-80">> "Pelayanan VIP. Lapor keran air bocor pagi, langsung dieksekusi tanpa basa basi. Bintang 5!"</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    
     <!-- Modal Struk / Resi Pengiriman (Tersembunyi Awalnya) -->
     <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
         <div class="glass-card max-w-sm w-full rounded-2xl border border-orange-500 p-6 relative overflow-hidden shadow-[0_0_40px_rgba(255,115,0,0.4)] transform scale-100">
@@ -222,7 +195,7 @@
             <header class="chatbot-header">
                 <img src="maskot.png" alt="Maskot YOKI" class="chatbot-header-avatar">
                 <div>
-                    <h2>YOKI // ASISTEN AI</h2>
+                    <h2>VALT</h2>
                     <p><span></span> Sistem bantuan aktif</p>
                 </div>
                 <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Tutup chatbot">
@@ -239,23 +212,23 @@
 
             <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-busy="false">
                 <div class="chat-message bot">
-                    <span class="chat-message-label">YOKI</span>
-                    Halo! Saya YOKI, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
+                    <span class="chat-message-label">VALT</span>
+                    Halo! Saya VALT, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
                 </div>
             </div>
 
             <form class="chatbot-composer" id="chatbotForm">
-                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk YOKI" required></textarea>
+                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk VALT" required></textarea>
                 <button type="submit" id="chatbotSend" aria-label="Kirim pesan">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
-            <p class="chatbot-disclaimer">YOKI memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
+            <p class="chatbot-disclaimer">VALT memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
         </section>
 
-        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya YOKI!</div>
-        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot YOKI" aria-expanded="false">
-            <img src="maskot.png" alt="Maskot YOKI">
+        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya VALT!</div>
+        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot VALT" aria-expanded="false">
+            <img src="maskot.png" alt="Maskot VATL">
             <span class="chatbot-notification">1</span>
         </button>
     </aside>
