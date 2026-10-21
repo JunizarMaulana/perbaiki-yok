@@ -316,7 +316,7 @@ if (formPerbaikan) {
 // ==========================================
 // 6. CHATBOT MASKOT YOKI
 // ==========================================
-const CHATBOT_API_URL = ''; // Isi dengan URL Web App Google Apps Script dari chatbot-backend.gs
+const CHATBOT_API_URL = 'https://script.google.com/macros/s/AKfycbw_3I0B_NlA3JV78SoIp8e-qBhKc5vk24ISXi5tU6Aiy3hxWnSmlMY54k6lispKy4Sa/exec'; // Isi dengan URL Web App Google Apps Script dari chatbot-backend.gs
 
 const PERBAIKI_YOK_KNOWLEDGE = `
 PERBAIKI YOK adalah website layanan pengaduan kerusakan dan permintaan perbaikan yang mengirimkan laporan pengguna kepada tim teknisi.
