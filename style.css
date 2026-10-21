@@ -3,34 +3,33 @@
    Tema: Blue Glassmorphism & Smooth Animations
    ======================================================== */
 
-/* 1. ANIMASI BACKGROUND GRADIENT BERGERAK */
-@keyframes gradientMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
+/* 1. ANIMASI BACKGROUND GRADIENT (TEMA HITAM) */
 .bg-animated {
-    /* Perpaduan warna biru muda, biru langit, dan ungu tipis (indigo) */
-    background: linear-gradient(-45deg, #e0f2fe, #dbeafe, #bfdbfe, #c7d2fe, #a5b4fc);
+    /* Perpaduan warna hitam pekat dan abu-abu sangat gelap */
+    background: linear-gradient(-45deg, #000000, #121212, #0a0a0a, #1a1a1a, #000000);
     background-size: 400% 400%;
-    animation: gradientMove 12s ease infinite;
+    animation: gradientMove 15s ease infinite;
 }
 
-/* 2. EFEK GLASSMORPHISM (KACA BURAM & BAYANGAN) */
+/* 2. EFEK GLASSMORPHISM (KACA GELAP) */
 .glass-card {
-    background: rgba(255, 255, 255, 0.65);
+    /* Kaca diubah menjadi gelap transparan agar warna orange bisa tembus */
+    background: rgba(20, 20, 20, 0.65);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Bingkai lebih tipis */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); /* Bayangan form lebih pekat */
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
-/* Efek terangkat saat kotak form disentuh kursor */
 .glass-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
 }
 
+/* Tambahan: Paksa teks jadi warna putih/terang karena background sekarang hitam */
+h1, h2, p, label, .text-slate-800, .text-slate-900, .text-slate-700, .text-slate-600 {
+    color: #f8fafc !important;
+}
 /* 3. ANIMASI MELAYANG (UNTUK MASKOT & HIASAN BULAT) */
 @keyframes float {
     0% { transform: translateY(0px); }
@@ -86,7 +85,7 @@
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8; 
 }
-/* 7. EFEK BAYANGAN KURSOR INTERAKTIF */
+/* 7. EFEK BAYANGAN KURSOR INTERAKTIF (NEON ORANGE) */
 body::after {
     content: '';
     position: fixed;
@@ -94,8 +93,13 @@ body::after {
     left: 0;
     width: 100vw;
     height: 100vh;
-    pointer-events: none; /* Agar bayangan tidak menghalangi Anda mengklik tombol */
-    z-index: 1; /* Berada tepat di atas background, tapi di bawah form */
-    /* Membuat bayangan bulat yang posisinya mengikuti variabel kursor */
-    background: radial-gradient(circle 350px at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(30, 58, 138, 0.12), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    
+    /* Warna Orange Menyala (Radius diperbesar jadi 400px, warna dipertegas) */
+    background: radial-gradient(circle 400px at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(255, 115, 0, 0.35), transparent 70%);
+    
+    /* Kunci Cahayanya: Efek screen membuat warna orange membaur bercahaya (glowing) dengan background hitam */
+    mix-blend-mode: screen; 
+}
 }
