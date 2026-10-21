@@ -10,7 +10,24 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col">
-    
+
+    <!-- Layar pembuka premium -->
+    <div class="intro-screen" id="introScreen" aria-label="PERBAIKI YOK sedang dibuka">
+        <div class="intro-halo" aria-hidden="true"></div>
+        <div class="intro-brand">
+            <div class="intro-logo"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></div>
+            <div class="intro-name">PERBAIKI<span>YOK</span></div>
+        </div>
+    </div>
+
+    <!-- Roda gigi dekoratif di latar belakang -->
+    <div class="gear-field" aria-hidden="true">
+        <i class="fa-solid fa-gear gear gear-one"></i>
+        <i class="fa-solid fa-gear gear gear-two"></i>
+        <i class="fa-solid fa-gear gear gear-three"></i>
+        <i class="fa-solid fa-gear gear gear-four"></i>
+    </div>
+
     <!-- Canvas untuk Efek Kursor Cahaya -->
     <canvas id="cursorCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
     
@@ -73,13 +90,6 @@
                 <div class="group">
                     <label for="nama" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">01 // Nama Pelapor</label>
                     <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="[ INPUT_NAMA_PELAPOR_ ]">
-                </div>
-
-                <!-- 01B. Kontak -->
-                <div class="group">
-                    <label for="kontak" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">01B // Nomor WhatsApp Pelapor</label>
-                    <input type="tel" id="kontak" name="kontak" inputmode="tel" autocomplete="tel" required pattern="[0-9+ -]{9,18}" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh: 082126242592">
-                    <p class="text-[10px] text-slate-500 mt-2">Digunakan oleh tim untuk mengonfirmasi detail dan perkembangan laporan.</p>
                 </div>
 
                 <!-- 02. Kategori -->
@@ -145,7 +155,7 @@
                     <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan
                 </button>
                 <p class="text-[10px] text-slate-500 text-center leading-relaxed">
-                    Dengan mengirim laporan, Anda menyetujui penggunaan nama, nomor WhatsApp, lokasi, deskripsi, dan foto hanya untuk verifikasi serta penanganan kerusakan. Jangan lampirkan kata sandi, identitas resmi, atau data pembayaran.
+                    Dengan mengirim laporan, Anda menyetujui penggunaan nama, lokasi, deskripsi, dan foto hanya untuk verifikasi serta penanganan kerusakan. Jangan lampirkan kata sandi, identitas resmi, atau data pembayaran.
                 </p>
             </form>
         </div>
@@ -164,30 +174,6 @@
             <article class="service-step"><span>04</span><i class="fa-solid fa-circle-check"></i><h3>Selesai</h3><p>Simpan ID laporan sebagai referensi penanganan.</p></article>
         </div>
     </section>
-    <!-- Informasi Layanan -->
-    <section class="max-w-2xl mx-auto px-4 pb-12 w-full animate-fade-in" style="animation-delay: 0.4s; opacity: 0;">
-        <div class="glass-card rounded-2xl p-5 border-t border-orange-500/20 bg-black/40">
-            <h3 class="text-orange-400 font-mono text-xs mb-4 flex items-center tracking-widest">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span>
-                INFO_LAYANAN // TRANSPARANSI_PROSES
-            </h3>
-            <div class="space-y-3 font-mono text-[11px] md:text-xs">
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[LAPORAN]</span> <span class="text-orange-300">ID referensi dibuat setelah pengiriman</span><br>
-                    <span class="opacity-80">Simpan ID tersebut untuk konfirmasi dan komunikasi lanjutan dengan tim.</span>
-                </div>
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[KONFIRMASI]</span> <span class="text-orange-300">Tim dapat menghubungi pelapor melalui WhatsApp</span><br>
-                    <span class="opacity-80">Pastikan nomor yang dimasukkan aktif dan detail lokasi dapat dibuka.</span>
-                </div>
-                <div class="p-3 bg-emerald-900/20 border-l-2 border-emerald-500 rounded text-slate-300">
-                    <span class="text-emerald-400 font-bold">[ESTIMASI]</span> <span class="text-orange-300">Waktu penanganan tidak bersifat jaminan</span><br>
-                    <span class="opacity-80">Kecepatan respons bergantung pada antrean, lokasi, tingkat prioritas, dan ketersediaan teknisi.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Modal Struk / Resi Pengiriman (Tersembunyi Awalnya) -->
     <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
         <div class="glass-card max-w-sm w-full rounded-2xl border border-orange-500 p-6 relative overflow-hidden shadow-[0_0_40px_rgba(255,115,0,0.4)] transform scale-100">
@@ -201,7 +187,6 @@
             
             <div class="space-y-3 font-mono text-sm text-slate-300 border-l border-orange-500/30 pl-3">
                 <p><span class="text-orange-500/70 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-white font-bold uppercase"></span></p>
-                <p><span class="text-orange-500/70 text-xs">KONTAK:</span> <br> <span id="strukKontak" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">PRIORITAS:</span> <br> <span id="strukPrioritas" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-white"></span></p>

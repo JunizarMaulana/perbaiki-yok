@@ -1,4 +1,21 @@
 // ==========================================
+// 0. LAYAR PEMBUKA
+// ==========================================
+const introScreen = document.getElementById('introScreen');
+if (introScreen) {
+    const closeIntro = () => {
+        if (introScreen.classList.contains('is-leaving')) return;
+        introScreen.classList.add('is-leaving');
+        introScreen.setAttribute('aria-hidden', 'true');
+        setTimeout(() => introScreen.remove(), 850);
+    };
+    const introDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 2800;
+    if (document.readyState === 'complete') setTimeout(closeIntro, introDelay);
+    else window.addEventListener('load', () => setTimeout(closeIntro, introDelay), { once: true });
+    introScreen.addEventListener('click', closeIntro);
+}
+
+// ==========================================
 // 1. FITUR JAM DIGITAL & STATUS SISTEM (HEADER)
 // ==========================================
 function updateClock() {
@@ -166,13 +183,12 @@ if (btnLokasi && inputLokasi) {
 // ==========================================
 // 4. FUNGSI STRUK DIGITAL (MODAL)
 // ==========================================
-function tampilkanStruk(nama, kontak, kategori, prioritas, reportId) {
+function tampilkanStruk(nama, kategori, prioritas, reportId) {
     const modal = document.getElementById('modalStruk');
     const now = new Date();
     
     const jamKirim = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
     document.getElementById('strukNama').innerText = nama;
-    document.getElementById('strukKontak').innerText = kontak;
     document.getElementById('strukKategori').innerText = kategori;
     document.getElementById('strukPrioritas').innerText = prioritas;
     document.getElementById('strukJamKirim').innerText = jamKirim + ' WITA';
@@ -257,7 +273,6 @@ if (formPerbaikan) {
         const dataLaporan = {
             reportId: reportId,
             nama: document.getElementById('nama').value,
-            kontak: document.getElementById('kontak').value,
             kategori: document.getElementById('kategori').value,
             prioritas: document.getElementById('prioritas').value,
             lokasi: document.getElementById('lokasi').value,
@@ -278,7 +293,7 @@ if (formPerbaikan) {
                 body: JSON.stringify(data)
             })
             .then(() => {
-                tampilkanStruk(dataLaporan.nama, dataLaporan.kontak, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
+                tampilkanStruk(dataLaporan.nama, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
                 formPerbaikan.reset();
                 photoPreview.classList.add('hidden');
                 photoPreviewImage.removeAttribute('src');
@@ -330,7 +345,7 @@ PERBAIKI YOK adalah website layanan pengaduan kerusakan dan permintaan perbaikan
 
 Cara membuat laporan:
 1. Buka bagian FORM_PENGADUAN atau tekan tombol EKSEKUSI pada header.
-2. Isi nama dan nomor WhatsApp pelapor yang aktif.
+2. Isi nama pelapor.
 3. Pilih kategori kerusakan.
 4. Isi lokasi secara manual atau tekan tombol target GPS untuk membuat tautan Google Maps. Browser akan meminta izin lokasi.
 5. Jelaskan detail kerusakan dengan jelas.
@@ -400,7 +415,7 @@ function setChatbotBusy(busy) {
 
 function getLocalKnowledgeAnswer(question) {
     const text = question.toLowerCase();
-    if (/cara|lapor|form|kirim/.test(text)) return 'Untuk membuat laporan, tekan tombol EKSEKUSI atau buka FORM_PENGADUAN. Isi nama dan nomor WhatsApp aktif, pilih kategori, masukkan lokasi, jelaskan kerusakan, tambahkan foto bila ada, lalu tekan Kirim Laporan.';
+    if (/cara|lapor|form|kirim/.test(text)) return 'Untuk membuat laporan, tekan tombol EKSEKUSI atau buka FORM_PENGADUAN. Isi nama, pilih kategori, masukkan lokasi, jelaskan kerusakan, tambahkan foto bila ada, lalu tekan Kirim Laporan.';
     if (/kategori|jenis|kerusakan apa/.test(text)) return 'Kategori yang tersedia adalah Fasilitas Umum/Gedung, Kelistrikan/Lampu, Saluran Air/Plumbing, IT/Jaringan Internet, HP Rusak, Motor Mogok, dan Lainnya.';
     if (/gps|lokasi|maps|koordinat|kordinat/.test(text)) return 'Tekan tombol target GPS di samping kolom lokasi, lalu izinkan akses lokasi pada browser. Sistem akan memasukkan tautan Google Maps secara otomatis. Anda juga dapat mengisi lokasi secara manual.';
     if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Waktu penanganan bergantung pada antrean, lokasi, tingkat prioritas, dan ketersediaan teknisi. Gunakan tombol WhatsApp dengan menyertakan ID referensi untuk meminta konfirmasi dari tim.';

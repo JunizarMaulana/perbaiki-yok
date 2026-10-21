@@ -3,6 +3,57 @@
    Tema: Midnight Violet & Neon Orange (Cyber-Tech)
    ======================================================== */
 
+/* LAYAR PEMBUKA PREMIUM */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+        radial-gradient(circle at 50% 44%, rgba(249, 115, 22, .13), transparent 28%),
+        radial-gradient(circle at 25% 25%, rgba(88, 28, 135, .12), transparent 34%),
+        #050507;
+    transition: opacity .8s cubic-bezier(.65, 0, .35, 1), visibility .8s;
+}
+.intro-screen::before,
+.intro-screen::after {
+    content: "⚙";
+    position: absolute;
+    color: rgba(249, 115, 22, .06);
+    font-size: min(58vw, 540px);
+    line-height: 1;
+    filter: drop-shadow(0 0 28px rgba(249, 115, 22, .08));
+    animation: introGear 22s linear infinite;
+}
+.intro-screen::before { left: -16vw; bottom: -24vw; }
+.intro-screen::after { right: -12vw; top: -23vw; color: rgba(126, 74, 145, .07); animation-direction: reverse; animation-duration: 28s; }
+.intro-screen.is-leaving { opacity: 0; visibility: hidden; }
+.intro-brand { position: relative; z-index: 2; display: grid; justify-items: center; gap: 25px; padding: 36px; animation: introBrand 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+.intro-brand::after { content: ""; width: 0; height: 1px; background: linear-gradient(90deg, transparent, #f97316, #fff7ed, transparent); box-shadow: 0 0 15px rgba(249, 115, 22, .7); animation: introLine 1.2s .55s cubic-bezier(.16, 1, .3, 1) forwards; }
+.intro-logo { position: relative; display: grid; place-items: center; width: 100px; height: 100px; color: #fff; background: linear-gradient(145deg, #fb923c, #c2410c); border: 1px solid rgba(255, 237, 213, .7); border-radius: 28px; box-shadow: 0 0 0 9px rgba(249, 115, 22, .06), 0 28px 65px rgba(0, 0, 0, .48), 0 0 45px rgba(249, 115, 22, .28); font-size: 40px; animation: introLogo 2.1s ease-in-out infinite; }
+.intro-logo::after { content: ""; position: absolute; inset: -17px; border: 1px solid rgba(249, 115, 22, .22); border-radius: 39px; transform: rotate(10deg); }
+.intro-name { color: #fff; font-size: clamp(28px, 5vw, 48px); font-weight: 900; letter-spacing: .2em; text-indent: .2em; text-shadow: 0 8px 30px rgba(0, 0, 0, .7); }
+.intro-name span { color: #f97316; }
+.intro-halo { position: absolute; width: 360px; height: 360px; border: 1px solid rgba(249, 115, 22, .14); border-radius: 50%; box-shadow: 0 0 0 42px rgba(249, 115, 22, .025), 0 0 0 88px rgba(126, 74, 145, .02); animation: introHalo 3s ease-in-out infinite; }
+@keyframes introBrand { from { opacity: 0; transform: translateY(24px) scale(.94); filter: blur(9px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes introLogo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); box-shadow: 0 0 0 12px rgba(249,115,22,.04),0 34px 75px rgba(0,0,0,.52),0 0 58px rgba(249,115,22,.36); } }
+@keyframes introLine { to { width: min(280px, 65vw); } }
+@keyframes introHalo { 0%,100% { transform: scale(.94); opacity: .65; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes introGear { to { transform: rotate(360deg); } }
+
+/* RODA GIGI LATAR */
+.gear-field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.gear { position: absolute; color: rgba(249, 115, 22, .045); filter: drop-shadow(0 0 18px rgba(249,115,22,.12)); animation: gearSpin 32s linear infinite; }
+.gear-one { width: 220px; height: 220px; left: -65px; top: 22%; font-size: 220px; }
+.gear-two { width: 150px; height: 150px; left: 110px; top: 35%; color: rgba(126,74,145,.05); font-size: 150px; animation-direction: reverse; animation-duration: 25s; }
+.gear-three { width: 280px; height: 280px; right: -95px; top: 54%; font-size: 280px; animation-duration: 40s; }
+.gear-four { width: 120px; height: 120px; right: 120px; top: 75%; color: rgba(126,74,145,.055); font-size: 120px; animation-direction: reverse; animation-duration: 22s; }
+@keyframes gearSpin { to { transform: rotate(360deg); } }
+body > nav, body > header, body > section, body > footer { position: relative; z-index: 1; }
+
 /* 1. ANIMASI BACKGROUND GRADIENT (BIRU LEMBAYUNG HITAM) */
 @keyframes gradientMove {
     0% { background-position: 0% 50%; }
