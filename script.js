@@ -1,4 +1,12 @@
 // ==========================================
+// 0. EFEK BAYANGAN MENGIKUTI KURSOR
+// ==========================================
+document.addEventListener('mousemove', function(e) {
+    // Mengirim koordinat X dan Y mouse ke dalam CSS
+    document.body.style.setProperty('--cursor-x', e.clientX + 'px');
+    document.body.style.setProperty('--cursor-y', e.clientY + 'px');
+});
+// ==========================================
 // 1. FITUR LACAK LOKASI OTOMATIS (GPS)
 // ==========================================
 const btnLokasi = document.getElementById('btnLokasi');
