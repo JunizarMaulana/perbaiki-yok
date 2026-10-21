@@ -314,7 +314,7 @@ if (formPerbaikan) {
 }
 
 // ==========================================
-// 6. CHATBOT MASKOT YOKI
+// 6. CHATBOT MASKOT VALT
 // ==========================================
 const CHATBOT_API_URL = 'https://script.google.com/macros/s/AKfycbw_3I0B_NlA3JV78SoIp8e-qBhKc5vk24ISXi5tU6Aiy3hxWnSmlMY54k6lispKy4Sa/exec'; // Isi dengan URL Web App Google Apps Script dari chatbot-backend.gs
 
@@ -365,7 +365,7 @@ function addChatbotMessage(text, role, isError = false) {
     if (role === 'bot') {
         const label = document.createElement('span');
         label.className = 'chat-message-label';
-        label.textContent = 'YOKI';
+        label.textContent = 'VALT';
         message.appendChild(label);
     }
     message.appendChild(document.createTextNode(text));
@@ -377,7 +377,7 @@ function addChatbotMessage(text, role, isError = false) {
 function addChatbotTyping() {
     const message = document.createElement('div');
     message.className = 'chat-message bot';
-    message.innerHTML = '<span class="chat-message-label">YOKI // MEMPROSES</span><span class="chatbot-typing" aria-label="YOKI sedang merumuskan jawaban"><i></i><i></i><i></i></span>';
+    message.innerHTML = '<span class="chat-message-label">VALT // MEMPROSES</span><span class="chatbot-typing" aria-label="VALT sedang merumuskan jawaban"><i></i><i></i><i></i></span>';
     chatbotMessages.appendChild(message);
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
     return message;
@@ -399,7 +399,7 @@ function getLocalKnowledgeAnswer(question) {
     if (/estimasi|berapa lama|datang|menit|waktu/.test(text)) return 'Website menampilkan estimasi eksekusi 45 menit setelah laporan dikirim. Waktu nyata dapat berubah sesuai kondisi dan ketersediaan teknisi.';
     if (/prioritas|darurat|penting|normal/.test(text)) return 'Pilih Normal jika tidak membahayakan, Penting jika mengganggu aktivitas, dan Darurat hanya jika kondisi berpotensi membahayakan keselamatan.';
     if (/foto|gambar|lampiran/.test(text)) return 'Foto kerusakan bersifat opsional, tetapi dapat membantu teknisi memahami masalah. Gunakan kolom Lampiran Visual sebelum mengirim laporan.';
-    if (/status|lacak laporan|id transaksi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID transaksi. YOKI belum dapat melihat status laporan secara langsung.';
+    if (/status|lacak laporan|id transaksi|resi/.test(text)) return 'Setelah laporan dikirim, website menampilkan struk digital dan ID transaksi. VALT belum dapat melihat status laporan secara langsung.';
     return null;
 }
 
@@ -430,7 +430,7 @@ async function askYoki(rawQuestion) {
         addChatbotMessage(data.answer, 'bot');
         chatbotConversation.push({ role: 'user', text: question }, { role: 'model', text: data.answer });
     } catch (error) {
-        console.error('YOKI chatbot error:', error);
+        console.error('VALT chatbot error:', error);
         typing.remove();
         addChatbotMessage(localAnswer || 'Maaf, koneksi AI sedang terganggu. Silakan gunakan formulir utama atau coba kembali nanti.', 'bot', true);
     } finally {
