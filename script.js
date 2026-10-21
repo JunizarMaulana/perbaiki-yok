@@ -177,23 +177,56 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
 
     const fotoInput = document.getElementById('foto');
 
+ // Fungsi untuk menampilkan Struk
+    function tampilkanStruk(nama, kategori) {
+        const modal = document.getElementById('modalStruk');
+        const now = new Date();
+        
+        // Format jam pengiriman (saat ini)
+        const jamKirim = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+        
+        // Format jam estimasi eksekusi (Misal ditambahkan 45 menit dari sekarang)
+        now.setMinutes(now.getMinutes() + 45);
+        const jamEksekusi = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+        // Masukkan data ke dalam HTML Struk
+        document.getElementById('strukNama').innerText = nama;
+        document.getElementById('strukKategori').innerText = kategori;
+        document.getElementById('strukJamKirim').innerText = jamKirim + ' WITA';
+        document.getElementById('strukJamEksekusi').innerText = jamEksekusi + ' WITA';
+        document.getElementById('strukID').innerText = 'TRX-' + Math.floor(100000 + Math.random() * 900000); // ID Acak
+
+        // Munculkan Modal dengan animasi
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    // Fungsi untuk menutup Struk (Dipanggil oleh tombol TUTUP di HTML)
+    window.tutupStruk = function() {
+        const modal = document.getElementById('modalStruk');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
     // Fungsi untuk mengirim data ke Google
     function kirimKeGoogle(data) {
         fetch(urlGoogleScript, {
             method: 'POST',
-            mode: 'no-cors', // <--- INI KODE PENYELAMATNYA (Mencegah blokir browser)
+            mode: 'no-cors', 
             headers: {
                 'Content-Type': 'text/plain;charset=utf-8',
             },
             body: JSON.stringify(data)
         })
         .then(() => {
-            alert('Laporan berhasil dikirim dengan AMAN ke Telegram!');
+            // HAPUS ALERT LAMA, GANTI DENGAN MEMANGGIL STRUK
+            tampilkanStruk(dataLaporan.nama, dataLaporan.kategori);
+            
             document.getElementById('formPerbaikan').reset();
             
-            // Kembalikan tombol lokasi ke semula setelah laporan berhasil dikirim
-            btnLokasi.innerHTML = '<i class="fa-solid fa-location-crosshairs text-lg"></i>';
-            btnLokasi.className = 'bg-blue-100 text-blue-700 px-4 py-3 rounded-xl hover:bg-blue-200 transition duration-300 flex-shrink-0 border border-blue-200';
+            // Kembalikan tombol lokasi ke semula
+            btnLokasi.innerHTML = '<i class="fa-solid fa-location-crosshairs text-xl"></i>';
+            btnLokasi.className = 'bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)]';
         })
         .catch(error => {
             console.error('Error:', error);
@@ -201,26 +234,6 @@ document.getElementById('formPerbaikan').addEventListener('submit', function(e) 
         })
         .finally(() => {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan ke Telegram';
+            btn.innerHTML = '<i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Transmisikan Laporan';
         });
     }
-
-    // Cek apakah ada foto yang dilampirkan
-    if (fotoInput.files.length > 0) {
-        const file = fotoInput.files[0];
-        const reader = new FileReader();
-        
-        // Ubah file foto menjadi format teks panjang (Base64)
-        reader.onload = function(event) {
-            const base64Full = event.target.result;
-            dataLaporan.fotoBase64 = base64Full.split(',')[1];
-            dataLaporan.mimeType = file.type;
-            dataLaporan.fileName = file.name;
-            kirimKeGoogle(dataLaporan);
-        };
-        reader.readAsDataURL(file);
-    } else {
-        // Jika tidak ada foto, langsung kirim teks saja
-        kirimKeGoogle(dataLaporan);
-    }
-});
