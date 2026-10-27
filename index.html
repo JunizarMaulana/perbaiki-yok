@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Meta Tags SEO untuk Google -->
     <title>PerbaikiYuk (Perbaiki Yok) - Layanan Lapor Kerusakan Cepat</title>
     <meta name="description" content="PerbaikiYuk adalah platform pengaduan masyarakat untuk melaporkan kerusakan fasilitas umum, kelistrikan, dan IT secara real-time dengan pelacakan GPS.">
     <meta name="keywords" content="PerbaikiYuk, Perbaiki Yok, lapor kerusakan, perbaikan fasilitas, pengaduan masyarakat, teknisi cepat">
     
-    <!-- Pustaka Eksternal & CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col">
 
-    <!-- Layar pembuka premium -->
     <div class="intro-screen" id="introScreen" aria-label="PERBAIKI YOK sedang dibuka">
         <div class="intro-halo" aria-hidden="true"></div>
         <div class="intro-brand">
@@ -25,7 +22,6 @@
         </div>
     </div>
 
-    <!-- Roda gigi dekoratif di latar belakang -->
     <div class="gear-field" aria-hidden="true">
         <i class="fa-solid fa-gear gear gear-one"></i>
         <i class="fa-solid fa-gear gear gear-two"></i>
@@ -33,13 +29,10 @@
         <i class="fa-solid fa-gear gear gear-four"></i>
     </div>
 
-    <!-- Canvas untuk Efek Kursor Cahaya -->
     <canvas id="cursorCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
     
-    <!-- Navbar Estetik & High-Tech -->
     <nav class="glass-card sticky top-0 z-50 border-b border-orange-500/20">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <!-- Logo -->
             <div class="flex items-center space-x-3 flex-shrink-0">
                 <div class="bg-gradient-to-br from-orange-500 to-orange-700 text-white p-2 rounded-lg shadow-[0_0_15px_rgba(255,115,0,0.6)] animate-pulse">
                     <i class="fa-solid fa-satellite-dish text-xl"></i>
@@ -47,13 +40,11 @@
                 <span class="text-xl font-extrabold text-white tracking-widest uppercase">PERBAIKI<span class="text-orange-500">YOK</span></span>
             </div>
             
-            <!-- Indikator Sistem Online & Jam Digital -->
             <div class="hidden md:flex items-center gap-3 px-4 py-1.5 bg-black/60 border border-orange-500/40 rounded-full text-orange-400 font-mono text-sm shadow-[0_0_10px_rgba(255,115,0,0.2)]">
                 <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
                 <span id="liveClock">ONLINE // MENGHUBUNGKAN...</span>
             </div>
 
-            <!-- Tombol Header -->
             <div class="flex items-center gap-2">
                 <a href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20perbaikan." target="_blank" rel="noopener noreferrer" class="whatsapp-header" aria-label="Hubungi PERBAIKI YOK melalui WhatsApp">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WHATSAPP</span>
@@ -65,7 +56,6 @@
         </div>
     </nav>
 
-    <!-- Header Hero (Tema Cyberpunk) -->
     <header class="text-center px-4 pt-16 pb-12 animate-fade-in">
         <div class="max-w-3xl mx-auto">
             <span class="inline-block py-1.5 px-4 rounded-full bg-orange-950/50 text-orange-400 font-mono text-xs mb-4 border border-orange-500/50 shadow-[0_0_10px_rgba(255,115,0,0.2)]">
@@ -80,7 +70,6 @@
         </div>
     </header>
 
-    <!-- Form Section (Cyber-Tech Style) -->
     <section id="lapor" class="max-w-2xl mx-auto px-4 pb-16 w-full animate-fade-in" style="animation-delay: 0.2s; opacity: 0;">
         <div class="glass-card rounded-2xl p-8 relative overflow-hidden border-t-2 border-t-orange-500/50">
             <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-bl-full filter blur-2xl"></div>
@@ -97,9 +86,15 @@
                     <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh Nama Pelapor : ValtBona ">
                 </div>
 
-                <!-- 02. Kategori -->
+                <!-- 02. Nomor Telepon -->
                 <div class="group">
-                    <label for="kategori" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">02 // Kategori Kerusakan</label>
+                    <label for="telepon" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">02 // No. WhatsApp / Telepon</label>
+                    <input type="tel" id="telepon" name="telepon" autocomplete="tel" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh: 081234567890">
+                </div>
+
+                <!-- 03. Kategori -->
+                <div class="group">
+                    <label for="kategori" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Kategori Kerusakan</label>
                     <select id="kategori" name="kategori" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
                         <option value="Fasilitas Umum / Gedung" class="bg-slate-900">🏢 Fasilitas Umum</option>
                         <option value="Kelistrikan / Lampu" class="bg-slate-900">💡 Kelistrikan / Lampu</option>
@@ -111,20 +106,19 @@
                     </select>
                 </div>
 
-                <!-- 02B. Prioritas -->
+                <!-- 04. Prioritas -->
                 <div class="group">
-                    <label for="prioritas" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Tingkat Prioritas</label>
+                    <label for="prioritas" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">04 // Tingkat Prioritas</label>
                     <select id="prioritas" name="prioritas" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
                         <option value="Normal" class="bg-slate-900">🟢 Normal — tidak membahayakan</option>
                         <option value="Penting" class="bg-slate-900">🟠 Penting — mengganggu aktivitas</option>
                         <option value="Darurat" class="bg-slate-900">🔴 Darurat — berpotensi membahayakan</option>
                     </select>
-                    <p class="text-[10px] text-slate-500 mt-2">Gunakan Darurat hanya untuk kondisi yang berisiko terhadap keselamatan.</p>
                 </div>
 
-                <!-- 03. Lokasi -->
+                <!-- 05. Lokasi -->
                 <div class="group">
-                    <label for="lokasi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">04 // Koordinat Lokasi</label>
+                    <label for="lokasi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Koordinat Lokasi</label>
                     <div class="flex gap-2">
                         <input type="text" id="lokasi" name="lokasi" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder=" Klik Logo GPS Untuk Koordinat Lokasi ➔">
                         <button type="button" id="btnLokasi" class="bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)] hover:shadow-[0_0_15px_rgba(255,115,0,0.4)]" title="Dapatkan Titik Maps Saat Ini">
@@ -136,15 +130,15 @@
                     </div>
                 </div>
 
-                <!-- 04. Deskripsi -->
+                <!-- 06. Deskripsi -->
                 <div class="group">
-                    <label for="deskripsi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Detail Laporan</label>
+                    <label for="deskripsi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">06 // Detail Laporan</label>
                     <textarea id="deskripsi" name="deskripsi" rows="3" required minlength="10" maxlength="1000" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/60 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="> Jelaskan jenis kerusakan, titik lokasi, dan kondisi saat ini..."></textarea>
                 </div>
 
-                <!-- 05. Foto -->
+                <!-- 07. Foto -->
                 <div class="group">
-                    <label for="foto" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">06 // Lampiran Visual (Opsional)</label>
+                    <label for="foto" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">07 // Lampiran Visual (Opsional)</label>
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/40 text-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-500/20 file:text-orange-400 hover:file:bg-orange-500 hover:file:text-white cursor-pointer">
                     <div id="photoPreview" class="hidden mt-3 p-3 rounded-xl border border-orange-500/30 bg-black/30">
                         <img id="photoPreviewImage" alt="Pratinjau foto kerusakan" class="w-full max-h-56 object-contain rounded-lg">
@@ -155,18 +149,16 @@
                     </div>
                 </div>
 
-                <!-- Tombol Submit (Neon Glow) -->
                 <button type="submit" id="btnKirim" class="w-full bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-500 hover:to-orange-300 text-white font-extrabold py-4 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.7)] transform hover:-translate-y-1 mt-6 uppercase tracking-widest border border-orange-400/50">
                     <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan
                 </button>
                 <p class="text-[10px] text-slate-500 text-center leading-relaxed">
-                    Dengan mengirim laporan, Anda menyetujui penggunaan nama, lokasi, deskripsi, dan foto hanya untuk verifikasi serta penanganan kerusakan. Jangan lampirkan kata sandi, identitas resmi, atau data pembayaran.
+                    Dengan mengirim laporan, Anda menyetujui penggunaan nama, telepon, lokasi, deskripsi, dan foto untuk verifikasi serta penanganan kerusakan.
                 </p>
             </form>
         </div>
     </section>
 
-    <!-- Alur Layanan & Kepercayaan -->
     <section class="max-w-5xl mx-auto px-4 pb-16 w-full animate-fade-in" style="animation-delay: 0.3s; opacity: 0;">
         <div class="text-center mb-7">
             <p class="text-orange-400 font-mono text-xs tracking-[0.25em] mb-2">PROTOKOL_PENANGANAN</p>
@@ -180,7 +172,7 @@
         </div>
     </section>
     
-    <!-- Modal Struk / Resi Pengiriman (Tersembunyi Awalnya) -->
+    <!-- Modal Struk -->
     <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
         <div class="glass-card max-w-sm w-full rounded-2xl border border-orange-500 p-6 relative overflow-hidden shadow-[0_0_40px_rgba(255,115,0,0.4)] transform scale-100">
             <div class="w-full h-8 mb-4 border-b border-dashed border-orange-500/50 flex flex-col justify-center gap-1 opacity-50">
@@ -193,6 +185,7 @@
             
             <div class="space-y-3 font-mono text-sm text-slate-300 border-l border-orange-500/30 pl-3">
                 <p><span class="text-orange-500/70 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-white font-bold uppercase"></span></p>
+                <p><span class="text-orange-500/70 text-xs">TELEPON:</span> <br> <span id="strukTelepon" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">PRIORITAS:</span> <br> <span id="strukPrioritas" class="text-white"></span></p>
                 <p><span class="text-orange-500/70 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-white"></span></p>
@@ -213,13 +206,11 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20">
         <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
         <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
     </footer>
 
-    <!-- Chatbot Maskot PERBAIKI YOK -->
     <aside class="chatbot-widget" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
         <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
             <header class="chatbot-header">
@@ -263,7 +254,6 @@
         </button>
     </aside>
 
-    <!-- Hubungkan ke file script.js menggunakan versi terbaru (Cache-Busting) -->
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
