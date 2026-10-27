@@ -11,7 +11,7 @@ if (introScreen) {
             introScreen.style.display = 'none';
         }, 500); 
     };
-    const introDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 2500;
+    const introDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 2000;
     if (document.readyState === 'complete') {
         setTimeout(closeIntro, introDelay);
     } else {
