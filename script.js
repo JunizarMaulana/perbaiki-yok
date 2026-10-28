@@ -188,17 +188,20 @@ if (btnLokasi && inputLokasi) {
 // ==========================================
 // 4. FUNGSI STRUK DIGITAL (MODAL)
 // ==========================================
-function tampilkanStruk(nama, kategori, prioritas, reportId) {
+function tampilkanStruk(nama, telepon, kategori, prioritas, reportId) {
     const modal = document.getElementById('modalStruk');
     const now = new Date();
     
     const jamKirim = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
     document.getElementById('strukNama').innerText = nama;
+    document.getElementById('strukTelepon').innerText = telepon;
     document.getElementById('strukKategori').innerText = kategori;
     document.getElementById('strukPrioritas').innerText = prioritas;
     document.getElementById('strukJamKirim').innerText = jamKirim + ' WITA';
     document.getElementById('strukID').innerText = reportId;
-    document.getElementById('strukWhatsapp').href = `https://wa.me/6282126242592?text=${encodeURIComponent(`Halo PERBAIKI YOK, saya ingin mengonfirmasi laporan ${reportId} atas nama ${nama}.`)}`;
+    
+    // Update link WA untuk memasukkan nomor telepon pelapor
+    document.getElementById('strukWhatsapp').href = `https://wa.me/6282126242592?text=${encodeURIComponent(`Halo PERBAIKI YOK, saya ingin mengonfirmasi laporan ${reportId} atas nama ${nama} (${telepon}).`)}`;
 
     modal.classList.remove('hidden');
     setTimeout(() => modal.classList.remove('opacity-0'), 10);
@@ -272,12 +275,16 @@ if (formPerbaikan) {
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim...';
 
+        // PASTIKAN URL INI ADALAH URL GOOGLE APPS SCRIPT YANG BARU (Jika Anda melakukan redeploy)
         const urlGoogleScript = 'https://script.google.com/macros/s/AKfycbxwd34CnTOo_GP8lXFLaQT19w25wR0xR-UTCUMl6oB8KgnsYP7vAr_KtRV7TB1oVwnZdw/exec';
 
         const reportId = 'PY-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        
+        // PENTING: Tambahkan .value untuk telepon di sini agar terkirim ke GAS
         const dataLaporan = {
             reportId: reportId,
             nama: document.getElementById('nama').value,
+            telepon: document.getElementById('telepon').value, // <-- INI YANG DITAMBAHKAN
             kategori: document.getElementById('kategori').value,
             prioritas: document.getElementById('prioritas').value,
             lokasi: document.getElementById('lokasi').value,
@@ -298,7 +305,7 @@ if (formPerbaikan) {
                 body: JSON.stringify(data)
             })
             .then(() => {
-                tampilkanStruk(dataLaporan.nama, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
+                tampilkanStruk(dataLaporan.nama, dataLaporan.telepon, dataLaporan.kategori, dataLaporan.prioritas, dataLaporan.reportId);
                 formPerbaikan.reset();
                 photoPreview.classList.add('hidden');
                 photoPreviewImage.removeAttribute('src');
