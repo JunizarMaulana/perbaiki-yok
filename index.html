@@ -14,50 +14,74 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Efek Font Teknik & Neon Oranye, plus styling untuk Lampu Gantung -->
+    <!-- Styling Khusus -->
     <style>
+        /* FONT TEKNIK (Tanpa Efek Glow) */
         .font-tech {
             font-family: 'Orbitron', sans-serif;
             letter-spacing: 2px;
-        }
-        .text-glow-orange {
-            text-shadow: 0 0 10px rgba(255, 115, 0, 0.9),
-                         0 0 20px rgba(255, 115, 0, 0.7),
-                         0 0 35px rgba(255, 115, 0, 0.5),
-                         0 0 50px rgba(255, 115, 0, 0.3);
+            /* Efek glow (text-shadow) dihapus sepenuhnya dari sini */
         }
 
-        /* --- STYLING LAMPU GANTUNG (Diperbaiki agar tidak menimpa) --- */
+        /* --- EFEK TERANG/GELAP (BACKGROUND PUTIH) --- */
         :root { 
             --lamp-light: 0; 
         }
 
-        /* Efek terang/gelap untuk seluruh background layar */
         body {
-            transition: background-color 0.8s ease;
-        }
-        body.lamp-on {
-            background-color: #1a1512; /* Warna agak terang/warm saat lampu nyala */
-        }
-        body.lamp-off {
-            background-color: #0f1115; /* Warna gelap default (Tailwind slate-900) */
+            /* Transisi halus saat ganti warna background & teks */
+            transition: background-color 0.8s ease, color 0.8s ease;
         }
 
+        /* MODE GELAP (DEFAULT) - Mirip Tailwind slate-900 */
+        body.lamp-off {
+            background-color: #0f1115;
+            color: #1e293b; /* Warna dasar default */
+        }
+
+        /* MODE TERANG (PUTIH KEKUNINGAN) SAAT LAMPU NYALA */
+        body.lamp-on {
+            background-color: #fdfaf6; /* Putih sedikit warm/kekuningan seperti cahaya lampu */
+        }
+
+        /* --- Kustomisasi Komponen saat Mode Terang --- */
+        /* Mengubah teks putih menjadi gelap saat lampu nyala agar terbaca */
+        body.lamp-on .text-white {
+            color: #1e293b !important; /* Tailwind slate-800 */
+        }
+        
+        /* Mengubah background transparan hitam menjadi transparan putih saat nyala */
+        body.lamp-on .bg-black\/40,
+        body.lamp-on .bg-black\/60,
+        body.lamp-on .bg-black\/70 {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+            border-color: rgba(249, 115, 22, 0.4) !important; /* Border orange */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* Mengubah warna teks placeholder input saat mode terang */
+        body.lamp-on input::placeholder, 
+        body.lamp-on textarea::placeholder {
+            color: #94a3b8 !important; /* Tailwind slate-400 */
+        }
+
+        /* --- STYLING LAMPU GANTUNG (Pojok Kanan Atas) --- */
         #lamp-container {
             position: fixed;
             top: 0;
-            right: 5px; /* Digeser paling kanan agar tidak ganggu tombol EKSEKUSI */
-            width: 100px; /* Lebar diperkecil ekstrim agar area klik tidak menyebar */
-            height: 250px; /* Tinggi dibatasi */
+            right: 5px; 
+            width: 100px; 
+            height: 250px; 
             z-index: 100;
-            pointer-events: none; /* Biar area kosong tidak menghalangi klik ke bawahnya */
+            pointer-events: none; 
         }
         #lamp-glow {
             position: fixed;
             inset: 0;
             pointer-events: none;
             opacity: var(--lamp-light);
-            background: radial-gradient(ellipse 70% 70% at 90% 10%, rgba(255,200,100,0.15) 0%, rgba(255,150,50,0.05) 50%, rgba(0,0,0,0) 80%);
+            /* Efek cahaya radial ditipiskan karena background sudah putih */
+            background: radial-gradient(ellipse 70% 70% at 90% 10%, rgba(255,200,100,0.1) 0%, rgba(255,150,50,0.02) 50%, rgba(0,0,0,0) 80%);
             z-index: -1; 
             transition: opacity 0.3s ease;
         }
@@ -66,7 +90,7 @@
             height: 100%;
             display: flex;
             align-items: flex-start;
-            justify-content: flex-end; /* Nempel ke kanan */
+            justify-content: flex-end; 
             pointer-events: none;
         }
         #lamp-svg {
@@ -74,7 +98,7 @@
             width: auto;
             touch-action: none;
             overflow: visible;
-            pointer-events: auto; /* INI PENTING: Hanya lampu yang bisa diklik */
+            pointer-events: auto; /* Hanya lampu yang bisa diklik */
         }
         #swing { transform-origin: 200px 0; }
         #swing.go { animation: swing 2.2s ease-out; }
@@ -86,13 +110,12 @@
 </head>
 <body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col lamp-off">
 
-    <!-- EFEK CAHAYA LAMPU GANTUNG (Background Terang) -->
+    <!-- EFEK CAHAYA LAMPU GANTUNG -->
     <div id="lamp-glow"></div>
 
     <!-- LAMPU GANTUNG DI POJOK KANAN ATAS -->
     <div id="lamp-container">
         <div id="lamp-stage">
-            <!-- Geser viewBox ke kanan agar rantai ada di ujung kanan -->
             <svg id="lamp-svg" viewBox="150 0 150 500" role="img" aria-label="Lampu gantung">
                 <defs>
                     <linearGradient id="gBr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0e"/><stop offset=".38" stop-color="#5c5c66"/><stop offset=".7" stop-color="#1a1a1e"/><stop offset="1" stop-color="#070708"/></linearGradient>
@@ -103,16 +126,12 @@
                     <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
                 </defs>
 
-                <!-- Sorotan cahaya ke bawah (dipersempit) -->
                 <polygon points="170,266 230,266 100,560 300,560" fill="url(#gBeam)" style="opacity:var(--lamp-light)"/>
                 
                 <g id="swing">
-                    <!-- Kabel atas -->
                     <line x1="200" y1="0" x2="200" y2="150" stroke="#55555e" stroke-width="1.8"/>
-                    <!-- Kerah -->
                     <rect x="191" y="148" width="18" height="26" rx="4" fill="url(#gBr)" stroke="#6a6a74" stroke-width=".8"/>
                     <path d="M191 156 H209 M191 166 H209" stroke="#6a6a74" stroke-width=".9" fill="none"/>
-                    <!-- Kubah (diperkecil radiusnya) -->
                     <path d="M140 264 C140 220 166 182 200 182 C234 182 260 220 260 264 Z" fill="url(#gDome)"/>
                     <path d="M152 254 C154 224 172 203 194 196" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
                     <path d="M140 264 C140 220 166 182 200 182 C234 182 260 220 260 264" fill="none" stroke="#15151a" stroke-opacity=".7" stroke-width="1.2"/>
@@ -120,19 +139,15 @@
                     <path d="M158 244 L162 240 M238 244 L242 240 M198 207 L202 203" stroke="#8a8a94" stroke-width=".8" fill="none"/>
                     <ellipse cx="200" cy="264" rx="60" ry="8" fill="url(#gCu)"/>
                     <ellipse cx="200" cy="264" rx="60" ry="8" fill="url(#gIn)" style="opacity:var(--lamp-light)"/>
-                    <!-- Bohlam -->
                     <circle cx="200" cy="272" r="22" fill="#ffd27a" filter="url(#blur)" style="opacity:var(--lamp-light)"/>
                     <circle cx="200" cy="272" r="14" fill="#fff3d6" fill-opacity=".1" stroke="#e6c987" stroke-opacity=".55" stroke-width="1.2"/>
                     <circle cx="200" cy="272" r="13" fill="#fff7dc" style="opacity:calc(var(--lamp-light) * .95)"/>
                     <path d="M195 277 C196 268 198 268 200 273 C202 268 204 268 205 277" fill="none" stroke="#d9b36a" stroke-width="1.4" stroke-linecap="round"/>
                     <ellipse cx="200" cy="264" rx="60" ry="8" fill="none" stroke="url(#gBr)" stroke-width="2.5"/>
 
-                    <!-- Rantai -->
-                    <!-- Posisi rantai digeser sedikit lebih dekat ke tengah -->
                     <circle cx="245" cy="268" r="3.4" fill="url(#gBr)" stroke="#7a7a84" stroke-width=".7"/>
                     <g id="chain" fill="#26262c" stroke="#7a7a84" stroke-width=".6"></g>
                     
-                    <!-- Pegangan Tarikan -->
                     <g id="lamp-handle" transform="translate(245 380)">
                         <circle cx="0" cy="10" r="34" fill="transparent"/>
                         <rect x="-3" y="-4" width="6" height="8" rx="1.5" fill="url(#gBr)"/>
@@ -149,8 +164,10 @@
     <div class="intro-screen" id="introScreen" aria-label="PERBAIKI YOK sedang dibuka">
         <div class="intro-halo" aria-hidden="true"></div>
         <div class="intro-brand">
-            <div class="intro-logo"><i class="fa-solid fa-satellite-dish text-glow-orange" aria-hidden="true"></i></div>
-            <div class="intro-name font-tech text-glow-orange">PERBAIKI<span class="text-white">YOK</span></div>
+            <!-- Glow dihapus dari ikon intro -->
+            <div class="intro-logo"><i class="fa-solid fa-satellite-dish text-orange-500" aria-hidden="true"></i></div>
+            <!-- Glow dihapus dari teks intro -->
+            <div class="intro-name font-tech text-orange-500">PERBAIKI<span class="text-white">YOK</span></div>
         </div>
     </div>
 
@@ -163,27 +180,26 @@
 
     <canvas id="cursorCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
     
-    <nav class="glass-card sticky top-0 z-40 border-b border-orange-500/20">
+    <nav class="glass-card sticky top-0 z-40 border-b border-orange-500/20 transition-colors duration-500">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center relative">
             <div class="flex items-center space-x-3 flex-shrink-0 z-50">
-                <div class="bg-gradient-to-br from-orange-500 to-orange-700 text-white p-2 rounded-lg shadow-[0_0_15px_rgba(255,115,0,0.6)] animate-pulse">
+                <div class="bg-gradient-to-br from-orange-500 to-orange-700 text-white p-2 rounded-lg shadow-md">
                     <i class="fa-solid fa-satellite-dish text-xl"></i>
                 </div>
-                <!-- LOGO NAVBAR BERGAYA TEKNIK & GLOW -->
-                <span class="text-xl font-extrabold text-white uppercase font-tech text-glow-orange">PERBAIKI<span class="text-white text-shadow-none">YOK</span></span>
+                <!-- LOGO NAVBAR: FONT TEKNIK TANPA GLOW -->
+                <span class="text-xl font-extrabold text-white uppercase font-tech transition-colors duration-500"><span class="text-orange-500">PERBAIKI</span>YOK</span>
             </div>
             
-            <div class="hidden md:flex items-center gap-3 px-4 py-1.5 bg-black/60 border border-orange-500/40 rounded-full text-orange-400 font-mono text-sm shadow-[0_0_10px_rgba(255,115,0,0.2)] z-50">
+            <div class="hidden md:flex items-center gap-3 px-4 py-1.5 bg-black/60 border border-orange-500/40 rounded-full text-orange-400 font-mono text-sm transition-colors duration-500 z-50">
                 <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
                 <span id="liveClock">ONLINE // MENGHUBUNGKAN...</span>
             </div>
 
-            <!-- Bagian ini digeser sedikit ke kiri di desktop agar jauh dari lampu -->
             <div class="flex items-center gap-2 z-50 md:mr-16">
                 <a href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20perbaikan." target="_blank" rel="noopener noreferrer" class="whatsapp-header" aria-label="Hubungi PERBAIKI YOK melalui WhatsApp">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WHATSAPP</span>
                 </a>
-                <a href="#lapor" class="execution-header bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-full font-bold transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.8)] text-sm border border-orange-400 relative">
+                <a href="#lapor" class="execution-header bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-full font-bold transition-all duration-300 text-sm border border-orange-400 shadow-md hover:shadow-lg relative">
                     <i class="fa-solid fa-bolt" aria-hidden="true"></i><span>EKSEKUSI</span>
                 </a>
             </div>
@@ -192,12 +208,12 @@
 
     <header class="text-center px-4 pt-16 pb-12 animate-fade-in relative z-10">
         <div class="max-w-3xl mx-auto">
-            <span class="inline-block py-1.5 px-4 rounded-full bg-orange-950/50 text-orange-400 font-mono text-xs mb-4 border border-orange-500/50 shadow-[0_0_10px_rgba(255,115,0,0.2)]">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-orange-950/50 text-orange-500 font-mono text-xs mb-4 border border-orange-500/50 shadow-sm">
                 <i class="fa-solid fa-radar mr-1"></i> PROTOKOL RESPON CEPAT AKTIF
             </span>
-            <!-- JUDUL HERO BERGAYA TEKNIK & GLOW -->
-            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight font-tech text-glow-orange">
-                LAPOR KERUSAKAN <br> <span class="text-white text-shadow-none">LEBIH CEPAT & PRESISI</span>
+            <!-- JUDUL HERO: FONT TEKNIK TANPA GLOW -->
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight font-tech transition-colors duration-500">
+                LAPOR KERUSAKAN <br> <span class="text-orange-500">LEBIH CEPAT & PRESISI</span>
             </h1>
             <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto font-light">
                 Sistem pengiriman laporan langsung ke tim teknisi. Kirim detail kerusakan dan titik lokasi agar laporan dapat diperiksa serta ditindaklanjuti.
@@ -205,80 +221,79 @@
         </div>
     </header>
 
-    <!-- FORM, PROTOKOL, DAN GALERI SAMA SEPERTI SEBELUMNYA -->
     <section id="lapor" class="max-w-2xl mx-auto px-4 pb-16 w-full animate-fade-in relative z-10" style="animation-delay: 0.2s; opacity: 0;">
-        <div class="glass-card rounded-2xl p-8 relative overflow-hidden border-t-2 border-t-orange-500/50 bg-black/60 backdrop-blur-lg">
-            <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-bl-full filter blur-2xl"></div>
+        <div class="glass-card rounded-2xl p-8 relative overflow-hidden border-t-2 border-t-orange-500 bg-black/60 backdrop-blur-lg transition-colors duration-500 shadow-xl">
+            <!-- Hapus blur orange di belakang form agar lebih bersih -->
             
-            <h2 class="text-2xl font-bold text-white mb-2 relative z-10 flex items-center gap-3 tracking-wide">
+            <h2 class="text-2xl font-bold text-white mb-2 relative z-10 flex items-center gap-3 tracking-wide font-tech transition-colors duration-500">
                 <i class="fa-solid fa-terminal text-orange-500"></i> FORM_PENGADUAN
             </h2>
-            <p class="text-orange-400/80 mb-8 text-sm relative z-10 font-mono tracking-tight">STATUS: Menunggu input data dari pengguna...</p>
+            <p class="text-orange-500/90 mb-8 text-sm relative z-10 font-mono tracking-tight">STATUS: Menunggu input data dari pengguna...</p>
             
             <form id="formPerbaikan" class="space-y-6 relative z-10">
                 <div class="group">
-                    <label for="nama" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">01 // Nama Pelapor</label>
-                    <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh Nama Pelapor : ValtBona ">
+                    <label for="nama" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">01 // Nama Pelapor</label>
+                    <input type="text" id="nama" name="nama" autocomplete="name" required class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white placeholder-slate-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none" placeholder="Contoh Nama Pelapor : ValtBona ">
                 </div>
 
                 <div class="group">
-                    <label for="telepon" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">02 // No. WhatsApp / Telepon</label>
-                    <input type="tel" id="telepon" name="telepon" autocomplete="tel" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="Contoh: 081234567890">
+                    <label for="telepon" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">02 // No. WhatsApp / Telepon</label>
+                    <input type="tel" id="telepon" name="telepon" autocomplete="tel" required class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white placeholder-slate-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none" placeholder="Contoh: 081234567890">
                 </div>
 
                 <div class="group">
-                    <label for="kategori" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">03 // Kategori Kerusakan</label>
-                    <select id="kategori" name="kategori" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
-                        <option value="Fasilitas Umum / Gedung" class="bg-slate-900">🏢 Fasilitas Umum</option>
-                        <option value="Kelistrikan / Lampu" class="bg-slate-900">💡 Kelistrikan / Lampu</option>
-                        <option value="Saluran Air / Plumbing" class="bg-slate-900">🚰 Saluran Air</option>
-                        <option value="IT / Jaringan Internet" class="bg-slate-900">🌐 IT / Jaringan Internet</option>
-                        <option value="Hp Rusak" class="bg-slate-900">📱 Hp Rusak</option>
-                        <option value="Motor Mogok" class="bg-slate-900">🏍️ Motor Mogok</option>
-                        <option value="Lainnya" class="bg-slate-900">📌 Lainnya</option>
+                    <label for="kategori" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">03 // Kategori Kerusakan</label>
+                    <select id="kategori" name="kategori" class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
+                        <option value="Fasilitas Umum / Gedung" class="bg-slate-800 text-white">🏢 Fasilitas Umum</option>
+                        <option value="Kelistrikan / Lampu" class="bg-slate-800 text-white">💡 Kelistrikan / Lampu</option>
+                        <option value="Saluran Air / Plumbing" class="bg-slate-800 text-white">🚰 Saluran Air</option>
+                        <option value="IT / Jaringan Internet" class="bg-slate-800 text-white">🌐 IT / Jaringan Internet</option>
+                        <option value="Hp Rusak" class="bg-slate-800 text-white">📱 Hp Rusak</option>
+                        <option value="Motor Mogok" class="bg-slate-800 text-white">🏍️ Motor Mogok</option>
+                        <option value="Lainnya" class="bg-slate-800 text-white">📌 Lainnya</option>
                     </select>
                 </div>
 
                 <div class="group">
-                    <label for="prioritas" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">04 // Tingkat Prioritas</label>
-                    <select id="prioritas" name="prioritas" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
-                        <option value="Normal" class="bg-slate-900">🟢 Normal — tidak membahayakan</option>
-                        <option value="Penting" class="bg-slate-900">🟠 Penting — mengganggu aktivitas</option>
-                        <option value="Darurat" class="bg-slate-900">🔴 Darurat — berpotensi membahayakan</option>
+                    <label for="prioritas" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">04 // Tingkat Prioritas</label>
+                    <select id="prioritas" name="prioritas" class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none appearance-none cursor-pointer">
+                        <option value="Normal" class="bg-slate-800 text-white">🟢 Normal — tidak membahayakan</option>
+                        <option value="Penting" class="bg-slate-800 text-white">🟠 Penting — mengganggu aktivitas</option>
+                        <option value="Darurat" class="bg-slate-800 text-white">🔴 Darurat — berpotensi membahayakan</option>
                     </select>
                 </div>
 
                 <div class="group">
-                    <label for="lokasi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">05 // Koordinat Lokasi</label>
+                    <label for="lokasi" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">05 // Koordinat Lokasi</label>
                     <div class="flex gap-2">
-                        <input type="text" id="lokasi" name="lokasi" required class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder=" Klik Logo GPS Untuk Koordinat Lokasi ➔">
-                        <button type="button" id="btnLokasi" class="bg-orange-600/20 text-orange-500 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-[0_0_10px_rgba(255,115,0,0.1)] hover:shadow-[0_0_15px_rgba(255,115,0,0.4)]" title="Dapatkan Titik Maps Saat Ini">
+                        <input type="text" id="lokasi" name="lokasi" required class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white placeholder-slate-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none" placeholder=" Klik Logo GPS Untuk Koordinat Lokasi ➔">
+                        <button type="button" id="btnLokasi" class="bg-orange-100 text-orange-600 px-4 py-3.5 rounded-xl hover:bg-orange-500 hover:text-white transition duration-300 flex-shrink-0 border border-orange-500/30 shadow-sm" title="Dapatkan Titik Maps Saat Ini">
                             <i class="fa-solid fa-location-crosshairs text-xl"></i>
                         </button>
                     </div>
-                    <div id="mapPreview" class="hidden mt-3 overflow-hidden rounded-xl border border-orange-500/30 bg-black/30">
+                    <div id="mapPreview" class="hidden mt-3 overflow-hidden rounded-xl border border-orange-500/30 bg-black/10">
                         <iframe id="mapFrame" title="Pratinjau lokasi laporan" class="w-full h-44 border-0" loading="lazy"></iframe>
                     </div>
                 </div>
 
                 <div class="group">
-                    <label for="deskripsi" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">06 // Detail Laporan</label>
-                    <textarea id="deskripsi" name="deskripsi" rows="3" required minlength="10" maxlength="1000" class="w-full px-4 py-3.5 rounded-xl border border-white/10 bg-black/40 text-white placeholder-slate-500 focus:bg-black/80 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none shadow-inner" placeholder="> Jelaskan jenis kerusakan, titik lokasi, dan kondisi saat ini..."></textarea>
+                    <label for="deskripsi" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">06 // Detail Laporan</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="3" required minlength="10" maxlength="1000" class="w-full px-4 py-3.5 rounded-xl border border-orange-500/20 bg-black/40 text-white placeholder-slate-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none" placeholder="> Jelaskan jenis kerusakan, titik lokasi, dan kondisi saat ini..."></textarea>
                 </div>
 
                 <div class="group">
-                    <label for="foto" class="block text-xs font-mono text-orange-400 mb-2 uppercase tracking-widest">07 // Lampiran Visual (Opsional)</label>
-                    <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-2.5 rounded-xl border border-white/10 bg-black/40 text-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-500/20 file:text-orange-400 hover:file:bg-orange-500 hover:file:text-white cursor-pointer">
-                    <div id="photoPreview" class="hidden mt-3 p-3 rounded-xl border border-orange-500/30 bg-black/30">
+                    <label for="foto" class="block text-xs font-mono text-orange-500 mb-2 uppercase tracking-widest">07 // Lampiran Visual (Opsional)</label>
+                    <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full px-3 py-2.5 rounded-xl border border-orange-500/20 bg-black/40 text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 transition-all duration-300 outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-orange-100 file:text-orange-600 hover:file:bg-orange-500 hover:file:text-white cursor-pointer">
+                    <div id="photoPreview" class="hidden mt-3 p-3 rounded-xl border border-orange-500/30 bg-black/10">
                         <img id="photoPreviewImage" alt="Pratinjau foto kerusakan" class="w-full max-h-56 object-contain rounded-lg">
                         <div class="flex items-center justify-between gap-3 mt-2 text-[10px] font-mono">
                             <span id="photoInfo" class="text-slate-400"></span>
-                            <button type="button" id="removePhoto" class="text-red-400 hover:text-red-300">HAPUS_FOTO</button>
+                            <button type="button" id="removePhoto" class="text-red-500 hover:text-red-600 font-bold">HAPUS_FOTO</button>
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" id="btnKirim" class="w-full bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-500 hover:to-orange-300 text-white font-extrabold py-4 rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.7)] transform hover:-translate-y-1 mt-6 uppercase tracking-widest border border-orange-400/50">
+                <button type="submit" id="btnKirim" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-extrabold py-4 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1 mt-6 uppercase tracking-widest border border-orange-500">
                     <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan
                 </button>
                 <p class="text-[10px] text-slate-500 text-center leading-relaxed">
@@ -290,152 +305,153 @@
 
     <section class="max-w-5xl mx-auto px-4 pb-16 w-full animate-fade-in relative z-10" style="animation-delay: 0.3s; opacity: 0;">
         <div class="text-center mb-7">
-            <p class="text-orange-400 font-mono text-xs tracking-[0.25em] mb-2">PROTOKOL_PENANGANAN</p>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white font-tech text-glow-orange">DARI LAPORAN HINGGA EKSEKUSI</h2>
+            <p class="text-orange-500 font-mono text-xs tracking-[0.25em] mb-2">PROTOKOL_PENANGANAN</p>
+            <!-- FONT TEKNIK TANPA GLOW -->
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white font-tech transition-colors duration-500">DARI LAPORAN HINGGA EKSEKUSI</h2>
         </div>
         <div class="grid md:grid-cols-4 gap-4">
-            <article class="service-step bg-black/40 backdrop-blur-sm"><span>01</span><i class="fa-solid fa-file-circle-plus"></i><h3>Lapor</h3><p>Isi detail, lokasi, prioritas, dan foto kerusakan.</p></article>
-            <article class="service-step bg-black/40 backdrop-blur-sm"><span>02</span><i class="fa-solid fa-shield-halved"></i><h3>Verifikasi</h3><p>Data diteruskan untuk diperiksa oleh tim.</p></article>
-            <article class="service-step bg-black/40 backdrop-blur-sm"><span>03</span><i class="fa-solid fa-screwdriver-wrench"></i><h3>Eksekusi</h3><p>Teknisi menindaklanjuti sesuai kategori dan kondisi.</p></article>
-            <article class="service-step bg-black/40 backdrop-blur-sm"><span>04</span><i class="fa-solid fa-circle-check"></i><h3>Selesai</h3><p>Simpan ID laporan sebagai referensi penanganan.</p></article>
+            <article class="service-step bg-black/40 backdrop-blur-sm transition-colors duration-500 border border-orange-500/20"><span>01</span><i class="fa-solid fa-file-circle-plus text-orange-500"></i><h3 class="text-white transition-colors duration-500">Lapor</h3><p class="text-slate-400">Isi detail, lokasi, prioritas, dan foto kerusakan.</p></article>
+            <article class="service-step bg-black/40 backdrop-blur-sm transition-colors duration-500 border border-orange-500/20"><span>02</span><i class="fa-solid fa-shield-halved text-orange-500"></i><h3 class="text-white transition-colors duration-500">Verifikasi</h3><p class="text-slate-400">Data diteruskan untuk diperiksa oleh tim.</p></article>
+            <article class="service-step bg-black/40 backdrop-blur-sm transition-colors duration-500 border border-orange-500/20"><span>03</span><i class="fa-solid fa-screwdriver-wrench text-orange-500"></i><h3 class="text-white transition-colors duration-500">Eksekusi</h3><p class="text-slate-400">Teknisi menindaklanjuti sesuai kategori dan kondisi.</p></article>
+            <article class="service-step bg-black/40 backdrop-blur-sm transition-colors duration-500 border border-orange-500/20"><span>04</span><i class="fa-solid fa-circle-check text-orange-500"></i><h3 class="text-white transition-colors duration-500">Selesai</h3><p class="text-slate-400">Simpan ID laporan sebagai referensi penanganan.</p></article>
         </div>
     </section>
 
     <section id="galeri" class="max-w-5xl mx-auto px-4 pb-16 w-full animate-fade-in relative z-10" style="animation-delay: 0.4s; opacity: 0;">
         <div class="text-center mb-10">
-            <span class="inline-block py-1.5 px-4 rounded-full bg-emerald-950/50 text-emerald-400 font-mono text-xs mb-4 border border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-emerald-100 text-emerald-600 font-mono text-xs mb-4 border border-emerald-500/30">
                 <i class="fa-solid fa-check-double mr-1"></i> CEPAT & RAPIH
             </span>
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white font-tech text-glow-orange uppercase">Bukti Eksekusi</h2>
+            <!-- FONT TEKNIK TANPA GLOW -->
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white font-tech uppercase transition-colors duration-500">Bukti Eksekusi</h2>
             <p class="text-slate-400 mt-2 text-sm max-w-xl mx-auto leading-relaxed">
                 Kami memastikan setiap laporan ditangani dengan standar tertinggi. Berikut adalah rekam jejak nyata perbaikan dari tim teknisi PERBAIKI YOK.
             </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-            <div class="glass-card rounded-2xl overflow-hidden group cursor-default bg-black/40 backdrop-blur-sm">
+            <div class="glass-card rounded-2xl overflow-hidden group cursor-default bg-black/40 backdrop-blur-sm border border-orange-500/20 transition-colors duration-500">
                 <div class="flex flex-col sm:flex-row h-48 sm:h-56">
                     <div class="relative w-full sm:w-1/2 h-full">
                         <img src="rusak1.jpg" alt="Kondisi Rusak" class="w-full h-full object-cover filter grayscale-[40%] group-hover:grayscale-0 transition duration-500">
-                        <div class="absolute top-3 left-3 bg-red-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-red-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(220,38,38,0.5)]">SEBELUM</div>
+                        <div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md tracking-wider">SEBELUM</div>
                     </div>
-                    <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30">
+                    <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30 bg-black/10">
                         <img src="rapih1.jpg" alt="Kondisi Diperbaiki" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute top-3 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-emerald-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(16,185,129,0.5)]">SESUDAH</div>
+                        <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md tracking-wider">SESUDAH</div>
                     </div>
                 </div>
-                <div class="p-4 bg-black/70 border-t border-white/5 relative overflow-hidden">
-                    <h3 class="text-orange-400 font-bold text-sm font-tech">Perbaikan Kelistrikan Lampu</h3>
-                    <p class="text-slate-300 text-[11px] mt-1"><i class="fa-solid fa-bolt text-yellow-400 mr-1"></i> Diselesaikan dalam: <span class="text-emerald-400 font-bold">45 Menit</span></p>
+                <div class="p-4 bg-black/70 border-t border-orange-500/20 relative overflow-hidden transition-colors duration-500">
+                    <h3 class="text-orange-500 font-bold text-sm font-tech">Perbaikan Kelistrikan Lampu</h3>
+                    <p class="text-slate-400 text-[11px] mt-1 font-mono"><i class="fa-solid fa-bolt text-yellow-500 mr-1"></i> Diselesaikan dalam: <span class="text-emerald-500 font-bold">45 Menit</span></p>
                 </div>
             </div>
 
-            <div class="glass-card rounded-2xl overflow-hidden group cursor-default bg-black/40 backdrop-blur-sm">
+            <div class="glass-card rounded-2xl overflow-hidden group cursor-default bg-black/40 backdrop-blur-sm border border-orange-500/20 transition-colors duration-500">
                 <div class="flex flex-col sm:flex-row h-48 sm:h-56">
                     <div class="relative w-full sm:w-1/2 h-full">
                         <img src="rusak2.jpg" alt="Kondisi Rusak" class="w-full h-full object-cover filter grayscale-[40%] group-hover:grayscale-0 transition duration-500">
-                        <div class="absolute top-3 left-3 bg-red-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-red-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(220,38,38,0.5)]">SEBELUM</div>
+                        <div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md tracking-wider">SEBELUM</div>
                     </div>
-                    <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30">
+                    <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30 bg-black/10">
                         <img src="rapih2.jpg" alt="Kondisi Diperbaiki" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute top-3 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-emerald-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(16,185,129,0.5)]">SESUDAH</div>
+                        <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-md tracking-wider">SESUDAH</div>
                     </div>
                 </div>
-                <div class="p-4 bg-black/70 border-t border-white/5 relative overflow-hidden">
-                    <h3 class="text-orange-400 font-bold text-sm font-tech">Perbaikan Pipa Air (Plumbing)</h3>
-                    <p class="text-slate-300 text-[11px] mt-1"><i class="fa-solid fa-droplet text-blue-400 mr-1"></i> Diselesaikan dalam: <span class="text-emerald-400 font-bold">1 Jam 15 Menit</span></p>
+                <div class="p-4 bg-black/70 border-t border-orange-500/20 relative overflow-hidden transition-colors duration-500">
+                    <h3 class="text-orange-500 font-bold text-sm font-tech">Perbaikan Pipa Air (Plumbing)</h3>
+                    <p class="text-slate-400 text-[11px] mt-1 font-mono"><i class="fa-solid fa-droplet text-blue-500 mr-1"></i> Diselesaikan dalam: <span class="text-emerald-500 font-bold">1 Jam 15 Menit</span></p>
                 </div>
             </div>
         </div>
     </section>
     
     <!-- Modal Struk -->
-    <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
-        <div class="glass-card max-w-sm w-full rounded-2xl border border-orange-500 p-6 relative overflow-hidden shadow-[0_0_40px_rgba(255,115,0,0.4)] transform scale-100 bg-black">
-            <!-- (Isi modal struk sama persis) -->
-            <div class="w-full h-8 mb-4 border-b border-dashed border-orange-500/50 flex flex-col justify-center gap-1 opacity-50">
-                <div class="w-full h-1 bg-orange-400"></div><div class="w-4/5 h-0.5 bg-orange-400"></div><div class="w-full h-1.5 bg-orange-400"></div>
+    <div id="modalStruk" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card max-w-sm w-full rounded-2xl border-2 border-orange-500 p-6 relative overflow-hidden shadow-2xl transform scale-100 bg-white">
+            
+            <div class="w-full h-8 mb-4 border-b border-dashed border-orange-500 flex flex-col justify-center gap-1 opacity-50">
+                <div class="w-full h-1 bg-orange-500"></div><div class="w-4/5 h-0.5 bg-orange-500"></div><div class="w-full h-1.5 bg-orange-500"></div>
             </div>
             
-            <h2 class="text-center text-xl font-bold text-white tracking-widest mb-1 font-tech text-glow-orange">LAPORAN_DIKIRIM</h2>
-            <p class="text-center text-orange-400 font-mono text-xs mb-6">ID REFERENSI: <span id="strukID"></span></p>
-            <p class="text-center text-slate-400 text-[10px] leading-relaxed mb-5">Permintaan pengiriman telah selesai dari perangkat Anda. Gunakan tombol WhatsApp di bawah untuk mengonfirmasi bahwa tim telah menerima laporan.</p>
+            <h2 class="text-center text-xl font-bold text-slate-800 tracking-widest mb-1 font-tech">LAPORAN_DIKIRIM</h2>
+            <p class="text-center text-orange-600 font-mono text-xs mb-6">ID REFERENSI: <span id="strukID"></span></p>
+            <p class="text-center text-slate-500 text-[10px] leading-relaxed mb-5 font-mono">Permintaan pengiriman telah selesai dari perangkat Anda. Gunakan tombol WhatsApp di bawah untuk mengonfirmasi bahwa tim telah menerima laporan.</p>
             
-            <div class="space-y-3 font-mono text-sm text-slate-300 border-l border-orange-500/30 pl-3">
-                <p><span class="text-orange-500/70 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-white font-bold uppercase"></span></p>
-                <p><span class="text-orange-500/70 text-xs">TELEPON:</span> <br> <span id="strukTelepon" class="text-white"></span></p>
-                <p><span class="text-orange-500/70 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-white"></span></p>
-                <p><span class="text-orange-500/70 text-xs">PRIORITAS:</span> <br> <span id="strukPrioritas" class="text-white"></span></p>
-                <p><span class="text-orange-500/70 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-white"></span></p>
-                <div class="mt-4 p-3 bg-orange-950/40 border border-orange-500/40 rounded">
-                    <p class="text-orange-500/70 text-[10px] mb-1"><i class="fa-solid fa-circle-info mr-1"></i> STATUS AWAL:</p>
-                    <p id="strukJamEksekusi" class="text-orange-400 font-bold text-base">MENUNGGU KONFIRMASI TIM</p>
-                    <p class="text-[9px] text-orange-300/70 mt-1">Waktu penanganan bergantung pada antrean, lokasi, prioritas, dan ketersediaan teknisi.</p>
+            <div class="space-y-3 font-mono text-sm text-slate-600 border-l-2 border-orange-500 pl-3">
+                <p><span class="text-orange-600 text-xs">PELAPOR:</span> <br> <span id="strukNama" class="text-slate-800 font-bold uppercase"></span></p>
+                <p><span class="text-orange-600 text-xs">TELEPON:</span> <br> <span id="strukTelepon" class="text-slate-800 font-bold"></span></p>
+                <p><span class="text-orange-600 text-xs">KATEGORI:</span> <br> <span id="strukKategori" class="text-slate-800 font-bold"></span></p>
+                <p><span class="text-orange-600 text-xs">PRIORITAS:</span> <br> <span id="strukPrioritas" class="text-slate-800 font-bold"></span></p>
+                <p><span class="text-orange-600 text-xs">JAM PENGIRIMAN:</span> <br> <span id="strukJamKirim" class="text-slate-800 font-bold"></span></p>
+                <div class="mt-4 p-3 bg-orange-50 border border-orange-200 rounded">
+                    <p class="text-orange-600 text-[10px] mb-1"><i class="fa-solid fa-circle-info mr-1"></i> STATUS AWAL:</p>
+                    <p id="strukJamEksekusi" class="text-orange-600 font-bold text-base">MENUNGGU KONFIRMASI TIM</p>
+                    <p class="text-[9px] text-slate-500 mt-1">Waktu penanganan bergantung pada antrean, lokasi, prioritas, dan ketersediaan teknisi.</p>
                 </div>
             </div>
 
-            <a id="strukWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-confirm">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> KONFIRMASI VIA WHATSAPP
+            <a id="strukWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-confirm mt-6 flex items-center justify-center gap-2 bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm shadow-md hover:bg-emerald-600 transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> KONFIRMASI VIA WHATSAPP
             </a>
             
-            <button onclick="tutupStruk()" class="mt-6 w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 rounded-xl transition duration-300 text-sm tracking-widest border border-orange-400/50">
+            <button onclick="tutupStruk()" class="mt-3 w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl transition duration-300 text-sm tracking-widest font-mono">
                 TUTUP & KEMBALI
             </button>
         </div>
     </div>
 
-    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md">
+    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md transition-colors duration-500">
         <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
-        <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
+        <p class="mt-1"><a class="text-orange-500 hover:text-orange-400 font-medium" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
     </footer>
 
     <aside class="chatbot-widget z-[60]" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
-        <!-- Chatbot Sama Persis -->
         <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
-            <header class="chatbot-header">
+            <header class="chatbot-header bg-slate-900">
                 <img src="maskot.png" alt="Maskot VALT" class="chatbot-header-avatar">
                 <div>
-                    <h2 id="chatbotTitle">VALT // PUSAT BANTUAN</h2>
-                    <p><span></span><b id="chatbotStatus" class="font-normal">Panduan website aktif</b></p>
+                    <h2 id="chatbotTitle" class="text-white">VALT // PUSAT BANTUAN</h2>
+                    <p><span class="bg-emerald-500"></span><b id="chatbotStatus" class="font-normal text-slate-300">Panduan website aktif</b></p>
                 </div>
-                <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Tutup chatbot">
+                <button type="button" id="chatbotClose" class="chatbot-close text-white hover:text-orange-500" aria-label="Tutup chatbot">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </header>
 
-            <div class="chatbot-quick" aria-label="Pertanyaan cepat">
-                <button type="button" data-chat-question="Bagaimana cara membuat laporan kerusakan?">Cara melapor</button>
-                <button type="button" data-chat-question="Kategori kerusakan apa saja yang tersedia?">Kategori</button>
-                <button type="button" data-chat-question="Bagaimana cara menggunakan lokasi GPS?">Lokasi GPS</button>
-                <button type="button" data-chat-question="Berapa estimasi teknisi datang?">Estimasi</button>
+            <div class="chatbot-quick bg-slate-100" aria-label="Pertanyaan cepat">
+                <button type="button" data-chat-question="Bagaimana cara membuat laporan kerusakan?" class="border-slate-300 text-slate-700 bg-white">Cara melapor</button>
+                <button type="button" data-chat-question="Kategori kerusakan apa saja yang tersedia?" class="border-slate-300 text-slate-700 bg-white">Kategori</button>
+                <button type="button" data-chat-question="Bagaimana cara menggunakan lokasi GPS?" class="border-slate-300 text-slate-700 bg-white">Lokasi GPS</button>
+                <button type="button" data-chat-question="Berapa estimasi teknisi datang?" class="border-slate-300 text-slate-700 bg-white">Estimasi</button>
             </div>
 
-            <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-busy="false">
-                <div class="chat-message bot">
-                    <span class="chat-message-label">VALT</span>
+            <div class="chatbot-messages bg-slate-50" id="chatbotMessages" aria-live="polite" aria-busy="false">
+                <div class="chat-message bot bg-white text-slate-800 border border-slate-200 shadow-sm">
+                    <span class="chat-message-label text-orange-500">VALT</span>
                     Halo! Saya VALT, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
                 </div>
             </div>
 
-            <form class="chatbot-composer" id="chatbotForm">
-                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk VALT" required></textarea>
-                <button type="submit" id="chatbotSend" aria-label="Kirim pesan">
+            <form class="chatbot-composer bg-white border-t border-slate-200" id="chatbotForm">
+                <textarea id="chatbotInput" rows="1" maxlength="600" class="text-slate-800 placeholder-slate-400 bg-slate-100 focus:bg-white focus:ring-1 focus:ring-orange-500" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk VALT" required></textarea>
+                <button type="submit" id="chatbotSend" aria-label="Kirim pesan" class="bg-orange-500 text-white hover:bg-orange-600">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
-            <p class="chatbot-disclaimer">VALT memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
+            <p class="chatbot-disclaimer bg-slate-100 text-slate-500 border-t border-slate-200">VALT memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
         </section>
 
-        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya VALT!</div>
-        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot VALT" aria-expanded="false">
+        <div class="mascot-tooltip-right bg-white text-slate-800 border-orange-500 shadow-lg font-bold" id="chatbotTooltip">Butuh bantuan? Tanya VALT!</div>
+        <button type="button" class="chatbot-launcher animate-float bg-orange-500 hover:bg-orange-600 shadow-lg border-2 border-white" id="chatbotLauncher" aria-label="Buka chatbot VALT" aria-expanded="false">
             <img src="maskot.png" alt="Maskot VALT">
-            <span class="chatbot-notification">1</span>
+            <span class="chatbot-notification bg-red-500 text-white">1</span>
         </button>
     </aside>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
     
-    <!-- Script khusus untuk Lampu Gantung (Dengan Efek Ganti Background Body) -->
+    <!-- Script khusus untuk Lampu Gantung (Efek Ganti Background Body) -->
     <script>
     (function () {
         var svg = document.getElementById('lamp-svg'), 
@@ -490,7 +506,6 @@
         function toggle() {
             on = !on; target = on ? 1 : 0; 
             
-            // --- GANTI KELAS BODY UNTUK EFEK GELAP TERANG ---
             if (on) {
                 document.body.classList.remove('lamp-off');
                 document.body.classList.add('lamp-on');
