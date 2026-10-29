@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Efek Font Teknik & Neon Oranye -->
+    <!-- Efek Font Teknik & Neon Oranye, plus styling untuk Lampu Gantung -->
     <style>
         .font-tech {
             font-family: 'Orbitron', sans-serif;
@@ -26,9 +26,108 @@
                          0 0 35px rgba(255, 115, 0, 0.5),
                          0 0 50px rgba(255, 115, 0, 0.3);
         }
+
+        /* --- STYLING LAMPU GANTUNG (Diadaptasi untuk pojok kanan atas) --- */
+        :root { --lamp-light: 0; }
+        #lamp-container {
+            position: fixed;
+            top: 0;
+            right: 20px; /* Posisi di kanan atas */
+            width: 150px; /* Diperkecil agar tidak menutupi konten utama */
+            height: 300px;
+            z-index: 100;
+            pointer-events: none; /* Biar area kosong tidak menghalangi klik ke bawahnya */
+        }
+        #lamp-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: var(--lamp-light);
+            background: radial-gradient(ellipse 62% 56% at 50% 49%, rgba(255,214,150,.25) 0%, rgba(255,160,70,.1) 42%, rgba(255,150,60,0) 76%);
+            z-index: -1; /* Efek cahaya di belakang konten */
+        }
+        #lamp-stage {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: flex-start; /* Menggantung dari atas */
+            justify-content: center;
+            pointer-events: none;
+        }
+        #lamp-svg {
+            height: 100%;
+            width: auto;
+            touch-action: none;
+            overflow: visible;
+            pointer-events: auto; /* Agar lampu dan rantai bisa diklik/ditarik */
+        }
+        #swing { transform-origin: 200px 0; }
+        #swing.go { animation: swing 2.2s ease-out; }
+        @keyframes swing { 0%{transform:rotate(0)} 14%{transform:rotate(2.2deg)} 34%{transform:rotate(-1.6deg)} 54%{transform:rotate(.9deg)} 74%{transform:rotate(-.4deg)} 100%{transform:rotate(0)} }
+        #lamp-handle { cursor: grab; } 
+        #lamp-handle:active { cursor: grabbing; }
+        /* ----------------------------------------------------------------- */
     </style>
 </head>
 <body class="bg-animated text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- EFEK CAHAYA LAMPU GANTUNG -->
+    <div id="lamp-glow"></div>
+
+    <!-- LAMPU GANTUNG DI POJOK KANAN ATAS -->
+    <div id="lamp-container">
+        <div id="lamp-stage">
+            <svg id="lamp-svg" viewBox="0 0 400 560" role="img" aria-label="Lampu gantung">
+                <defs>
+                    <linearGradient id="gBr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0e"/><stop offset=".38" stop-color="#5c5c66"/><stop offset=".7" stop-color="#1a1a1e"/><stop offset="1" stop-color="#070708"/></linearGradient>
+                    <linearGradient id="gDome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a3a08"/><stop offset=".26" stop-color="#ff9a4a"/><stop offset=".58" stop-color="#ee6a12"/><stop offset="1" stop-color="#8a3006"/></linearGradient>
+                    <radialGradient id="gCu" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#8a3d14"/><stop offset="1" stop-color="#321305"/></radialGradient>
+                    <radialGradient id="gIn" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#ffb04f"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+                    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+                    <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+
+                <!-- Sorotan cahaya ke bawah -->
+                <polygon points="122,266 278,266 -60,560 460,560" fill="url(#gBeam)" style="opacity:var(--lamp-light)"/>
+                
+                <g id="swing">
+                    <!-- Kabel atas -->
+                    <line x1="200" y1="0" x2="200" y2="150" stroke="#55555e" stroke-width="1.8"/>
+                    <!-- Kerah -->
+                    <rect x="191" y="148" width="18" height="26" rx="4" fill="url(#gBr)" stroke="#6a6a74" stroke-width=".8"/>
+                    <path d="M191 156 H209 M191 166 H209" stroke="#6a6a74" stroke-width=".9" fill="none"/>
+                    <!-- Kubah -->
+                    <path d="M120 264 C120 206 156 172 200 172 C244 172 280 206 280 264 Z" fill="url(#gDome)"/>
+                    <path d="M136 252 C138 214 160 188 188 180" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M120 264 C120 206 156 172 200 172 C244 172 280 206 280 264" fill="none" stroke="#15151a" stroke-opacity=".7" stroke-width="1.2"/>
+                    <g fill="#1a1a1e" stroke="#6a6a74" stroke-width=".8"><circle cx="146" cy="238" r="3"/><circle cx="254" cy="238" r="3"/><circle cx="200" cy="196" r="3"/></g>
+                    <path d="M143.6 239.8 L148.4 236.2 M251.6 239.8 L256.4 236.2 M197.6 197.8 L202.4 194.2" stroke="#8a8a94" stroke-width=".8" fill="none"/>
+                    <ellipse cx="200" cy="264" rx="80" ry="10" fill="url(#gCu)"/>
+                    <ellipse cx="200" cy="264" rx="80" ry="10" fill="url(#gIn)" style="opacity:var(--lamp-light)"/>
+                    <!-- Bohlam -->
+                    <circle cx="200" cy="272" r="30" fill="#ffd27a" filter="url(#blur)" style="opacity:var(--lamp-light)"/>
+                    <circle cx="200" cy="274" r="17" fill="#fff3d6" fill-opacity=".1" stroke="#e6c987" stroke-opacity=".55" stroke-width="1.2"/>
+                    <circle cx="200" cy="274" r="16" fill="#fff7dc" style="opacity:calc(var(--lamp-light) * .95)"/>
+                    <path d="M193 281 C195 270 198 270 200 276 C202 270 205 270 207 281" fill="none" stroke="#d9b36a" stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse cx="200" cy="264" rx="80" ry="10" fill="none" stroke="url(#gBr)" stroke-width="3"/>
+
+                    <!-- Rantai -->
+                    <circle cx="262" cy="270" r="3.4" fill="url(#gBr)" stroke="#7a7a84" stroke-width=".7"/>
+                    <g id="chain" fill="#26262c" stroke="#7a7a84" stroke-width=".6"></g>
+                    
+                    <!-- Pegangan Tarikan -->
+                    <g id="lamp-handle" transform="translate(262 380)">
+                        <circle cx="0" cy="10" r="34" fill="transparent"/>
+                        <rect x="-3" y="-4" width="6" height="8" rx="1.5" fill="url(#gBr)"/>
+                        <path d="M0 3 C-9 14 -9 26 0 29 C9 26 9 14 0 3 Z" fill="url(#gBr)" stroke="#7a7a84" stroke-width=".8"/>
+                        <path d="M-6 14 l12 4 M-6.5 19 l13 4" stroke="#7a7a84" stroke-opacity=".5" stroke-width=".7" fill="none"/>
+                        <path d="M-3 12 C-5 16 -4 21 -2 23" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </div>
+
 
     <div class="intro-screen" id="introScreen" aria-label="PERBAIKI YOK sedang dibuka">
         <div class="intro-halo" aria-hidden="true"></div>
@@ -66,7 +165,7 @@
                 <a href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20perbaikan." target="_blank" rel="noopener noreferrer" class="whatsapp-header" aria-label="Hubungi PERBAIKI YOK melalui WhatsApp">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WHATSAPP</span>
                 </a>
-                <a href="#lapor" class="execution-header bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-full font-bold transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.8)] text-sm border border-orange-400">
+                <a href="#lapor" class="execution-header bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-full font-bold transition-all duration-300 shadow-[0_0_15px_rgba(255,115,0,0.4)] hover:shadow-[0_0_25px_rgba(255,115,0,0.8)] text-sm border border-orange-400 z-10 relative">
                     <i class="fa-solid fa-bolt" aria-hidden="true"></i><span>EKSEKUSI</span>
                 </a>
             </div>
@@ -207,12 +306,10 @@
             <!-- Kartu Galeri 1 -->
             <div class="glass-card rounded-2xl overflow-hidden group cursor-default">
                 <div class="flex flex-col sm:flex-row h-48 sm:h-56">
-                    <!-- Foto Kondisi Rusak -->
                     <div class="relative w-full sm:w-1/2 h-full">
                         <img src="rusak1.jpg" alt="Kondisi Rusak" class="w-full h-full object-cover filter grayscale-[40%] group-hover:grayscale-0 transition duration-500">
                         <div class="absolute top-3 left-3 bg-red-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-red-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(220,38,38,0.5)]">SEBELUM</div>
                     </div>
-                    <!-- Foto Hasil Perbaikan -->
                     <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30">
                         <img src="rapih1.jpg" alt="Kondisi Diperbaiki" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute top-3 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-emerald-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(16,185,129,0.5)]">SESUDAH</div>
@@ -227,12 +324,10 @@
             <!-- Kartu Galeri 2 -->
             <div class="glass-card rounded-2xl overflow-hidden group cursor-default">
                 <div class="flex flex-col sm:flex-row h-48 sm:h-56">
-                    <!-- Foto Kondisi Rusak -->
                     <div class="relative w-full sm:w-1/2 h-full">
                         <img src="rusak2.jpg" alt="Kondisi Rusak" class="w-full h-full object-cover filter grayscale-[40%] group-hover:grayscale-0 transition duration-500">
                         <div class="absolute top-3 left-3 bg-red-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-red-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(220,38,38,0.5)]">SEBELUM</div>
                     </div>
-                    <!-- Foto Hasil Perbaikan -->
                     <div class="relative w-full sm:w-1/2 h-full border-l-2 border-orange-500/30">
                         <img src="rapih2.jpg" alt="Kondisi Diperbaiki" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute top-3 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-1 rounded border border-emerald-400/50 backdrop-blur-sm tracking-wider shadow-[0_0_10px_rgba(16,185,129,0.5)]">SESUDAH</div>
@@ -280,12 +375,13 @@
         </div>
     </div>
 
-    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20">
+    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/50 backdrop-blur-md">
         <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
         <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
     </footer>
 
     <aside class="chatbot-widget" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
+        <!-- ... Chatbot content tetap sama ... -->
         <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
             <header class="chatbot-header">
                 <img src="maskot.png" alt="Maskot VALT" class="chatbot-header-avatar">
@@ -328,6 +424,72 @@
         </button>
     </aside>
 
+    <!-- File Javascript Utama -->
     <script src="script.js?v=6"></script>
-</body>
-</html>
+    
+    <!-- Script khusus untuk Lampu Gantung -->
+    <script>
+    (function () {
+        var svg = document.getElementById('lamp-svg'), 
+            handle = document.getElementById('lamp-handle'), 
+            chain = document.getElementById('chain');
+        var swing = document.getElementById('swing'), 
+            root = document.documentElement;
+        
+        // Konstanta ukuran yang disesuaikan
+        var BASE = 380, MAX = 74, THRESHOLD = 32;
+        var on = false, dragging = false, startY = 0, offset = 0, raf = null;
+        var level = 0, target = 0, looping = false, ac = null;
+
+        function drawChain() {
+            var s = '', end = BASE + offset - 6;
+            for (var y = 276; y <= end; y += 7) s += '<circle cx="262" cy="' + y + '" r="2"/>';
+            chain.innerHTML = s;
+        }
+        function setOffset(v) {
+            offset = v;
+            handle.setAttribute('transform', 'translate(262 ' + (BASE + v) + ')');
+            drawChain();
+        }
+        function toSvgY(cy) {
+            var pt = svg.createSVGPoint(); pt.x = 0; pt.y = cy;
+            return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+        }
+        function clickSound() {
+            try {
+                var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+                ac = ac || new C();
+                var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+                o.type = 'triangle'; 
+                o.frequency.setValueAtTime(1500, t); 
+                o.frequency.exponentialRampToValueAtTime(260, t + .06);
+                g.gain.setValueAtTime(.06, t); 
+                g.gain.exponentialRampToValueAtTime(.001, t + .08);
+                o.connect(g); g.connect(ac.destination); 
+                o.start(t); o.stop(t + .09);
+            } catch (e) {}
+        }
+        function loop() {
+            level += (target - level) * .075;
+            if (Math.abs(target - level) < .003) { 
+                level = target; 
+                root.style.setProperty('--lamp-light', level); 
+                looping = false; 
+                return; 
+            }
+            root.style.setProperty('--lamp-light', level.toFixed(3));
+            requestAnimationFrame(loop);
+        }
+        function toggle() {
+            on = !on; target = on ? 1 : 0; 
+            swing.classList.remove('go'); 
+            void swing.getBBox(); 
+            swing.classList.add('go');
+            clickSound(); 
+            if (!looping) { 
+                looping = true; 
+                requestAnimationFrame(loop); 
+            }
+        }
+        function springBack() {
+            var v = offset, vel = 0; cancelAnimationFrame(raf
