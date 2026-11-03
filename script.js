@@ -497,7 +497,12 @@ async function askYoki(rawQuestion) {
 }
 
 if (chatbotWidget) {
-    chatbotLauncher.addEventListener('click', () => setChatbotOpen(!chatbotWidget.classList.contains('is-open')));
+    // --- BAGIAN INI YANG DIUBAH AGAR LANGSUNG MEMBUKA WHATSAPP ---
+    chatbotLauncher.addEventListener('click', () => {
+        window.open('https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20butuh%20bantuan.', '_blank');
+    });
+    // -------------------------------------------------------------
+    
     chatbotClose.addEventListener('click', () => setChatbotOpen(false));
     chatbotForm.addEventListener('submit', event => { 
         event.preventDefault(); 
