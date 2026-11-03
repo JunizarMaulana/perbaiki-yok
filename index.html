@@ -409,122 +409,155 @@
             </button>
         </div>
     </div>
- <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md">
-        <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
-        <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
-    </footer>
+ 
+    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md">
+        <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
+        <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
+    </footer>
 
-    <!-- WIDGET MASKOT (DIUBAH KE KIRI BAWAH & LANGSUNG KE WA) -->
-    <aside class="chatbot-widget z-[60]" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK" style="left: 24px; right: auto;">
-        <!-- Panel Chatbot Dihapus karena maskot sekarang langsung ke WhatsApp -->
-        
-        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Chat WA!</div>
-        
-        <!-- Tombol Launcher Maskot -->
-        <a href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Hubungi via WhatsApp">
-            <img src="maskot.png" alt="Maskot VALT">
-        </a>
-    </aside>
+    <aside class="chatbot-widget z-[60]" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
+        <!-- Chatbot Sama Persis -->
+        <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
+            <header class="chatbot-header">
+                <img src="maskot.png" alt="Maskot VALT" class="chatbot-header-avatar">
+                <div>
+                    <h2 id="chatbotTitle">VALT // PUSAT BANTUAN</h2>
+                    <p><span></span><b id="chatbotStatus" class="font-normal">Panduan website aktif</b></p>
+                </div>
+                <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Tutup chatbot">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
 
-    <script src="script.js?v=6"></script>
-    
-    <!-- Script khusus untuk Lampu Gantung (Dengan Efek Ganti Background Body) -->
-    <script>
-    (function () {
-        var svg = document.getElementById('lamp-svg'), 
-            handle = document.getElementById('lamp-handle'), 
-            chain = document.getElementById('chain');
-        var swing = document.getElementById('swing'), 
-            root = document.documentElement;
-        
-        var BASE = 380, MAX = 74, THRESHOLD = 32;
-        var on = false, dragging = false, startY = 0, offset = 0, raf = null;
-        var level = 0, target = 0, looping = false, ac = null;
+            <div class="chatbot-quick" aria-label="Pertanyaan cepat">
+                <button type="button" data-chat-question="Bagaimana cara membuat laporan kerusakan?">Cara melapor</button>
+                <button type="button" data-chat-question="Kategori kerusakan apa saja yang tersedia?">Kategori</button>
+                <button type="button" data-chat-question="Bagaimana cara menggunakan lokasi GPS?">Lokasi GPS</button>
+                <button type="button" data-chat-question="Berapa estimasi teknisi datang?">Estimasi</button>
+            </div>
 
-        function drawChain() {
-            var s = '', end = BASE + offset - 6;
-            for (var y = 276; y <= end; y += 7) s += '<circle cx="245" cy="' + y + '" r="2"/>';
-            chain.innerHTML = s;
-        }
-        function setOffset(v) {
-            offset = v;
-            handle.setAttribute('transform', 'translate(245 ' + (BASE + v) + ')');
-            drawChain();
-        }
-        function toSvgY(cy) {
-            var pt = svg.createSVGPoint(); pt.x = 0; pt.y = cy;
-            return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
-        }
-        function clickSound() {
-            try {
-                var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-                ac = ac || new C();
-                var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-                o.type = 'triangle'; 
-                o.frequency.setValueAtTime(1500, t); 
-                o.frequency.exponentialRampToValueAtTime(260, t + .06);
-                g.gain.setValueAtTime(.06, t); 
-                g.gain.exponentialRampToValueAtTime(.001, t + .08);
-                o.connect(g); g.connect(ac.destination); 
-                o.start(t); o.stop(t + .09);
-            } catch (e) {}
-        }
-        function loop() {
-            level += (target - level) * .075;
-            if (Math.abs(target - level) < .003) { 
-                level = target; 
-                root.style.setProperty('--lamp-light', level); 
-                looping = false; 
-                return; 
-            }
-            root.style.setProperty('--lamp-light', level.toFixed(3));
-            requestAnimationFrame(loop);
-        }
-        function toggle() {
-            on = !on; target = on ? 1 : 0; 
-            
-            // --- GANTI KELAS BODY UNTUK EFEK GELAP TERANG ---
-            if (on) {
-                document.body.classList.remove('lamp-off');
-                document.body.classList.add('lamp-on');
-            } else {
-                document.body.classList.remove('lamp-on');
-                document.body.classList.add('lamp-off');
-            }
+            <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-busy="false">
+                <div class="chat-message bot">
+                    <span class="chat-message-label">VALT</span>
+                    Halo! Saya VALT, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
+                </div>
+            </div>
 
-            swing.classList.remove('go'); 
-            void swing.getBBox(); 
-            swing.classList.add('go');
-            clickSound(); 
-            if (!looping) { 
-                looping = true; 
-                requestAnimationFrame(loop); 
-            }
-        }
-        function springBack() {
-            var v = offset, vel = 0; cancelAnimationFrame(raf);
-            (function step() {
-                vel += -v * .22; vel *= .74; v += vel; setOffset(Math.max(v, -5));
-                if (Math.abs(v) > .2 || Math.abs(vel) > .2) raf = requestAnimationFrame(step); else setOffset(0);
-            })();
-        }
-        handle.addEventListener('pointerdown', function (e) {
-            dragging = true; cancelAnimationFrame(raf); startY = toSvgY(e.clientY) - offset;
-            svg.setPointerCapture(e.pointerId); e.preventDefault();
-        });
-        svg.addEventListener('pointermove', function (e) {
-            if (dragging) setOffset(Math.max(0, Math.min(MAX, toSvgY(e.clientY) - startY)));
-        });
-        function up() { 
-            if (!dragging) return; 
-            dragging = false; 
-            if (offset > THRESHOLD) toggle(); 
-            springBack(); 
-        }
-        svg.addEventListener('pointerup', up); 
-        svg.addEventListener('pointercancel', up);
-        setOffset(0);
-    })();
-    </script>
+            <form class="chatbot-composer" id="chatbotForm">
+                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk VALT" required></textarea>
+                <button type="submit" id="chatbotSend" aria-label="Kirim pesan">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+            <p class="chatbot-disclaimer">VALT memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
+        </section>
+
+        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya VALT!</div>
+        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot VALT" aria-expanded="false">
+            <img src="maskot.png" alt="Maskot VALT">
+            <span class="chatbot-notification">1</span>
+        </button>
+    </aside>
+
+    <script src="script.js?v=6"></script>
+    
+    <!-- Script khusus untuk Lampu Gantung (Dengan Efek Ganti Background Body) -->
+    <script>
+    (function () {
+        var svg = document.getElementById('lamp-svg'), 
+            handle = document.getElementById('lamp-handle'), 
+            chain = document.getElementById('chain');
+        var swing = document.getElementById('swing'), 
+            root = document.documentElement;
+        
+        var BASE = 380, MAX = 74, THRESHOLD = 32;
+        var on = false, dragging = false, startY = 0, offset = 0, raf = null;
+        var level = 0, target = 0, looping = false, ac = null;
+
+        function drawChain() {
+            var s = '', end = BASE + offset - 6;
+            for (var y = 276; y <= end; y += 7) s += '<circle cx="245" cy="' + y + '" r="2"/>';
+            chain.innerHTML = s;
+        }
+        function setOffset(v) {
+            offset = v;
+            handle.setAttribute('transform', 'translate(245 ' + (BASE + v) + ')');
+            drawChain();
+        }
+        function toSvgY(cy) {
+            var pt = svg.createSVGPoint(); pt.x = 0; pt.y = cy;
+            return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+        }
+        function clickSound() {
+            try {
+                var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+                ac = ac || new C();
+                var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+                o.type = 'triangle'; 
+                o.frequency.setValueAtTime(1500, t); 
+                o.frequency.exponentialRampToValueAtTime(260, t + .06);
+                g.gain.setValueAtTime(.06, t); 
+                g.gain.exponentialRampToValueAtTime(.001, t + .08);
+                o.connect(g); g.connect(ac.destination); 
+                o.start(t); o.stop(t + .09);
+            } catch (e) {}
+        }
+        function loop() {
+            level += (target - level) * .075;
+            if (Math.abs(target - level) < .003) { 
+                level = target; 
+                root.style.setProperty('--lamp-light', level); 
+                looping = false; 
+                return; 
+            }
+            root.style.setProperty('--lamp-light', level.toFixed(3));
+            requestAnimationFrame(loop);
+        }
+        function toggle() {
+            on = !on; target = on ? 1 : 0; 
+            
+            // --- GANTI KELAS BODY UNTUK EFEK GELAP TERANG ---
+            if (on) {
+                document.body.classList.remove('lamp-off');
+                document.body.classList.add('lamp-on');
+            } else {
+                document.body.classList.remove('lamp-on');
+                document.body.classList.add('lamp-off');
+            }
+
+            swing.classList.remove('go'); 
+            void swing.getBBox(); 
+            swing.classList.add('go');
+            clickSound(); 
+            if (!looping) { 
+                looping = true; 
+                requestAnimationFrame(loop); 
+            }
+        }
+        function springBack() {
+            var v = offset, vel = 0; cancelAnimationFrame(raf);
+            (function step() {
+                vel += -v * .22; vel *= .74; v += vel; setOffset(Math.max(v, -5));
+                if (Math.abs(v) > .2 || Math.abs(vel) > .2) raf = requestAnimationFrame(step); else setOffset(0);
+            })();
+        }
+        handle.addEventListener('pointerdown', function (e) {
+            dragging = true; cancelAnimationFrame(raf); startY = toSvgY(e.clientY) - offset;
+            svg.setPointerCapture(e.pointerId); e.preventDefault();
+        });
+        svg.addEventListener('pointermove', function (e) {
+            if (dragging) setOffset(Math.max(0, Math.min(MAX, toSvgY(e.clientY) - startY)));
+        });
+        function up() { 
+            if (!dragging) return; 
+            dragging = false; 
+            if (offset > THRESHOLD) toggle(); 
+            springBack(); 
+        }
+        svg.addEventListener('pointerup', up); 
+        svg.addEventListener('pointercancel', up);
+        setOffset(0);
+    })();
+    </script>
 </body>
-</html>
+</html> 
