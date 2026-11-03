@@ -409,54 +409,21 @@
             </button>
         </div>
     </div>
-
-    <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md">
+ <footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-orange-500/20 z-10 relative bg-black/70 backdrop-blur-md">
         <p>&copy; 2026 PERBAIKI YOK · Dibuat oleh Junizar Maulana</p>
         <p class="mt-1"><a class="text-orange-400 hover:text-orange-300" href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20ingin%20bertanya%20tentang%20cakupan%20dan%20jam%20layanan." target="_blank" rel="noopener noreferrer">Konfirmasi cakupan dan jam layanan melalui WhatsApp</a></p>
     </footer>
 
-    <aside class="chatbot-widget z-[60]" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK">
-        <!-- Chatbot Sama Persis -->
-        <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
-            <header class="chatbot-header">
-                <img src="maskot.png" alt="Maskot VALT" class="chatbot-header-avatar">
-                <div>
-                    <h2 id="chatbotTitle">VALT // PUSAT BANTUAN</h2>
-                    <p><span></span><b id="chatbotStatus" class="font-normal">Panduan website aktif</b></p>
-                </div>
-                <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Tutup chatbot">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </header>
-
-            <div class="chatbot-quick" aria-label="Pertanyaan cepat">
-                <button type="button" data-chat-question="Bagaimana cara membuat laporan kerusakan?">Cara melapor</button>
-                <button type="button" data-chat-question="Kategori kerusakan apa saja yang tersedia?">Kategori</button>
-                <button type="button" data-chat-question="Bagaimana cara menggunakan lokasi GPS?">Lokasi GPS</button>
-                <button type="button" data-chat-question="Berapa estimasi teknisi datang?">Estimasi</button>
-            </div>
-
-            <div class="chatbot-messages" id="chatbotMessages" aria-live="polite" aria-busy="false">
-                <div class="chat-message bot">
-                    <span class="chat-message-label">VALT</span>
-                    Halo! Saya VALT, asisten PERBAIKI YOK. Saya bisa membantu Anda memilih kategori dan mengisi laporan kerusakan.
-                </div>
-            </div>
-
-            <form class="chatbot-composer" id="chatbotForm">
-                <textarea id="chatbotInput" rows="1" maxlength="600" placeholder="Tanyakan tentang PERBAIKI YOK..." aria-label="Pesan untuk VALT" required></textarea>
-                <button type="submit" id="chatbotSend" aria-label="Kirim pesan">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </form>
-            <p class="chatbot-disclaimer">VALT memberi panduan, bukan menerima laporan. Kirim laporan melalui formulir utama.</p>
-        </section>
-
-        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Tanya VALT!</div>
-        <button type="button" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Buka chatbot VALT" aria-expanded="false">
+    <!-- WIDGET MASKOT (DIUBAH KE KIRI BAWAH & LANGSUNG KE WA) -->
+    <aside class="chatbot-widget z-[60]" id="chatbotWidget" aria-label="Asisten virtual PERBAIKI YOK" style="left: 24px; right: auto;">
+        <!-- Panel Chatbot Dihapus karena maskot sekarang langsung ke WhatsApp -->
+        
+        <div class="mascot-tooltip-right" id="chatbotTooltip">Butuh bantuan? Chat WA!</div>
+        
+        <!-- Tombol Launcher Maskot -->
+        <a href="https://wa.me/6282126242592?text=Halo%20PERBAIKI%20YOK%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="chatbot-launcher animate-float" id="chatbotLauncher" aria-label="Hubungi via WhatsApp">
             <img src="maskot.png" alt="Maskot VALT">
-            <span class="chatbot-notification">1</span>
-        </button>
+        </a>
     </aside>
 
     <script src="script.js?v=6"></script>
@@ -560,4 +527,4 @@
     })();
     </script>
 </body>
-</html> pastikan kamu  menyuruh gambar file png pastikan bisa terbaca dan ukurannya saya mau pastikan dan itu saya pakai di bagian head nya kan
+</html>
