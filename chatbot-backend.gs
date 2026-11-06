@@ -1,8 +1,3 @@
-/**
- * Backend aman untuk chatbot Valt di Google Apps Script.
- * Simpan GEMINI_API_KEY melalui Project Settings > Script Properties.
- * Jangan menulis API key langsung di file ini atau repositori GitHub.
- */
 function doPost(e) {
   try {
     const input = JSON.parse(e.postData.contents || '{}');
