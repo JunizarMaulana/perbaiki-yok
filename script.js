@@ -526,3 +526,96 @@ if (chatbotWidget) {
         }
     }, 2000);
 }
+// ==========================================
+// 7. MODUL DIAGNOSA KERUSAKAN OTOMATIS
+// ==========================================
+const kamusDiagnosa = {
+    "Fasilitas Umum": {
+        tanya: "Bagian fasilitas mana yang mengalami kerusakan?",
+        opsi: [
+            { teks: "Pintu / Jendela macet atau kaca pecah", prioritas: "Penting", warna: "bg-orange-600/30 text-orange-400 border border-orange-500", sebab: "Engsel aus atau benturan fisik.", saran: "Hindari area pecahan kaca dan beri tanda peringatan.", teknisi: "Bawa peralatan pertukangan, kunci pas, pelumas" },
+            { teks: "Atap bocor / plafon berisiko runtuh", prioritas: "Darurat", warna: "bg-red-600/30 text-red-400 border border-red-500", sebab: "Rembesan air hujan merusak struktur plafon.", saran: "Kosongkan area di bawah plafon yang melengkung.", teknisi: "Bawa tangga lipat, terpal darurat, gergaji" }
+        ]
+    },
+    "Kelistrikan / Lampu": {
+        tanya: "Bagaimana kondisi kelistrikan di lokasi saat ini?",
+        opsi: [
+            { teks: "Mati total & tercium bau hangus / percikan api", prioritas: "Darurat", warna: "bg-red-600/30 text-red-400 border border-red-500", sebab: "Korsleting arus pendek atau MCB terbakar.", saran: "JANGAN sentuh kotak sekring! Jauhi area dan matikan aliran utama jika aman.", teknisi: "Bawa MCB pengganti, tang amper, isolasi listrik" },
+            { teks: "Lampu berkedip atau hanya satu ruangan mati", prioritas: "Normal", warna: "bg-emerald-600/30 text-emerald-400 border border-emerald-500", sebab: "Bohlam putus atau fitting lampu longgar.", saran: "Matikan saklar dinding ruangan tersebut.", teknisi: "Bawa tespen, bohlam cadangan, tangga" }
+        ]
+    },
+    "Saluran Air": {
+        tanya: "Seberapa parah kondisi gangguan airnya?",
+        opsi: [
+            { teks: "Pipa pecah menyembur deras / banjir", prioritas: "Darurat", warna: "bg-red-600/30 text-red-400 border border-red-500", sebab: "Sambungan pipa terlepas akibat tekanan pompa.", saran: "Tutup keran utama (stop kran) di meteran air sekarang juga.", teknisi: "Bawa lem PVC, sok drat, gergaji pipa" },
+            { teks: "Keran menetes terus atau saluran mampet", prioritas: "Penting", warna: "bg-orange-600/30 text-orange-400 border border-orange-500", sebab: "Karet seal aus atau penumpukan kotoran di pipa.", saran: "Tampung air dengan ember agar lantai tidak licin.", teknisi: "Bawa seal tape, kunci inggris, kawat pembersih" }
+        ]
+    },
+    "IT / Jaringan": {
+        tanya: "Apa indikator yang terlihat pada perangkat/modem?",
+        opsi: [
+            { teks: "Lampu LOS pada modem berkedip merah", prioritas: "Penting", warna: "bg-orange-600/30 text-orange-400 border border-orange-500", sebab: "Kabel fiber optik putus atau tertekuk tajam.", saran: "Cek kabel tipis di belakang modem, pastikan tidak terjepit.", teknisi: "Bawa fusion splicer, patch cord fiber, OPM" },
+            { teks: "WiFi terhubung tapi tidak ada internet", prioritas: "Normal", warna: "bg-emerald-600/30 text-emerald-400 border border-emerald-500", sebab: "Gangguan DNS atau IP Conflict sementara.", saran: "Matikan modem 30 detik lalu nyalakan kembali (Restart).", teknisi: "Bawa laptop konfigurasi, LAN tester" }
+        ]
+    }
+};
+
+const selectKategori = document.getElementById('kategori');
+const modulDiagnosa = document.getElementById('modulDiagnosa');
+
+if (selectKategori && modulDiagnosa) {
+    selectKategori.addEventListener('change', function() {
+        // Mencocokkan nilai kategori (mendukung teks dengan/tanpa "/ Gedung" dll)
+        const kunci = Object.keys(kamusDiagnosa).find(k => this.value.includes(k));
+        const diagHasil = document.getElementById('diagHasil');
+        const diagBadge = document.getElementById('diagBadge');
+        
+        if (!kunci) {
+            modulDiagnosa.classList.add('hidden');
+            return;
+        }
+
+        const data = kamusDiagnosa[kunci];
+        document.getElementById('diagPertanyaan').innerText = data.tanya;
+        const wadahOpsi = document.getElementById('diagOpsi');
+        wadahOpsi.innerHTML = '';
+        diagHasil.classList.add('hidden');
+        diagBadge.classList.add('hidden');
+
+        data.opsi.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-left text-xs p-2.5 rounded-lg border border-white/10 bg-black/50 hover:border-orange-500 text-slate-200 transition';
+            btn.innerText = item.teks;
+
+            btn.onclick = () => {
+                // Tandai tombol aktif
+                Array.from(wadahOpsi.children).forEach(b => b.classList.remove('border-orange-500', 'bg-orange-950/60'));
+                btn.classList.add('border-orange-500', 'bg-orange-950/60');
+
+                // Tampilkan hasil diagnosa
+                diagBadge.innerText = item.prioritas.toUpperCase();
+                diagBadge.className = `text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${item.warna}`;
+                diagBadge.classList.remove('hidden');
+
+                document.getElementById('diagPenyebab').innerText = item.sebab;
+                document.getElementById('diagSaran').innerText = item.saran;
+                document.getElementById('diagTeknisi').innerText = item.teknisi;
+                diagHasil.classList.remove('hidden');
+
+                // Otomatis menyesuaikan dropdown Prioritas & mengisi catatan ke Deskripsi
+                const selectPrioritas = document.getElementById('prioritas');
+                if (selectPrioritas) selectPrioritas.value = item.prioritas;
+
+                const inputDeskripsi = document.getElementById('deskripsi');
+                if (inputDeskripsi && !inputDeskripsi.value.includes('[Diagnosa:')) {
+                    inputDeskripsi.value = `[Diagnosa: ${item.sebab}] ` + inputDeskripsi.value;
+                }
+            };
+
+            wadahOpsi.appendChild(btn);
+        });
+
+        modulDiagnosa.classList.remove('hidden');
+    });
+}
