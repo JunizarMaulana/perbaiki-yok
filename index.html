@@ -263,6 +263,25 @@
                         <option value="Motor Mogok" class="bg-slate-900">🏍️ Motor Mogok</option>
                         <option value="Lainnya" class="bg-slate-900">📌 Lainnya</option>
                     </select>
+                    <!-- SISIPKAN TEPAT DI BAWAH </select> KATEGORI KERUSAKAN -->
+    <div id="modulDiagnosa" class="hidden mt-4 p-4 rounded-xl bg-orange-950/20 border border-orange-500/40 space-y-3 transition-all">
+    <div class="flex items-center justify-between">
+        <span class="text-xs font-mono text-orange-400 font-bold">
+            <i class="fa-solid fa-microchip mr-1"></i> ASISTEN_DIAGNOSA_OTOMATIS
+        </span>
+        <span id="diagBadge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-full font-bold"></span>
+    </div>
+    
+    <p id="diagPertanyaan" class="text-sm font-medium text-white"></p>
+    <div id="diagOpsi" class="grid grid-cols-1 gap-2"></div>
+
+    <!-- Hasil Diagnosa (Muncul setelah opsi dipilih) -->
+    <div id="diagHasil" class="hidden pt-3 border-t border-orange-500/20 text-xs space-y-1.5">
+        <p class="text-slate-300"><strong class="text-orange-400">Analisa:</strong> <span id="diagPenyebab"></span></p>
+        <p class="text-slate-300"><strong class="text-emerald-400">Saran Aman:</strong> <span id="diagSaran"></span></p>
+        <p class="text-slate-400 font-mono text-[11px]"><strong class="text-orange-300">Info Teknisi:</strong> <span id="diagTeknisi"></span></p>
+    </div>
+</div>
                 </div>
 
                 <div class="group">
